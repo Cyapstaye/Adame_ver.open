@@ -1,0 +1,29 @@
+.DS_Store
+node_modules
+dist
+out
+release
+__pycache__
+*.pyc
+*.log
+npm-debug.log*
+pnpm-lock.yaml
+yarn.lock
+.env
+.env.*
+!.env.example
+state.db
+state.db-*
+
+# PyInstaller backend build artifacts (release tooling — see scripts/build-backend.sh)
+backend/build
+backend/dist
+backend/.venv-build
+*.spec.bak
+*.egg-info
+
+# Local scratch: investigation notes, design plans, reference screenshots
+.adame-investigation/
+.adame_tmp_refs/
+*-investigation.md
+*-plan.md

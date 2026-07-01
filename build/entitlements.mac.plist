@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- Electron/V8 JIT: hardened runtime blocks writable+executable memory by default. -->
+  <key>com.apple.security.cs.allow-jit</key>
+  <true/>
+  <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+  <true/>
+  <!-- node-pty's prebuilt .node and the PyInstaller backend's bundled .dylibs/.so
+       are not part of our app's code signature; without this, hardened runtime
+       refuses to load them and the app (or the Python backend) crashes on launch. -->
+  <key>com.apple.security.cs.disable-library-validation</key>
+  <true/>
+  <!-- PyInstaller's bootloader sets DYLD_* to locate its bundled libraries. -->
+  <key>com.apple.security.cs.allow-dyld-environment-variables</key>
+  <true/>
+</dict>
+</plist>

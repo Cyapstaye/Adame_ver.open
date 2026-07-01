@@ -1,0 +1,6733 @@
+/* Articulat CF v3.2 (full OTF family) — bundled locally in assets/fonts so packaged
+   builds work offline. Full upright + oblique range 100–900 is declared, so the UI's
+   430–650 weights resolve to the nearest real weight (Regular/Medium/DemiBold/Bold)
+   instead of jumping straight to Bold. "Regular" is the canonical 400 (the family also
+   ships an identical-weight "Normal", which is omitted). */
+@font-face { font-family: 'Articulat CF'; font-style: normal; font-weight: 100; font-display: swap; src: url('./assets/fonts/ArticulatCF-Thin.otf') format('opentype'); }
+@font-face { font-family: 'Articulat CF'; font-style: normal; font-weight: 200; font-display: swap; src: url('./assets/fonts/ArticulatCF-ExtraLight.otf') format('opentype'); }
+@font-face { font-family: 'Articulat CF'; font-style: normal; font-weight: 300; font-display: swap; src: url('./assets/fonts/ArticulatCF-Light.otf') format('opentype'); }
+@font-face { font-family: 'Articulat CF'; font-style: normal; font-weight: 400; font-display: swap; src: url('./assets/fonts/ArticulatCF-Regular.otf') format('opentype'); }
+@font-face { font-family: 'Articulat CF'; font-style: normal; font-weight: 500; font-display: swap; src: url('./assets/fonts/ArticulatCF-Medium.otf') format('opentype'); }
+@font-face { font-family: 'Articulat CF'; font-style: normal; font-weight: 600; font-display: swap; src: url('./assets/fonts/ArticulatCF-DemiBold.otf') format('opentype'); }
+@font-face { font-family: 'Articulat CF'; font-style: normal; font-weight: 700; font-display: swap; src: url('./assets/fonts/ArticulatCF-Bold.otf') format('opentype'); }
+@font-face { font-family: 'Articulat CF'; font-style: normal; font-weight: 800; font-display: swap; src: url('./assets/fonts/ArticulatCF-ExtraBold.otf') format('opentype'); }
+@font-face { font-family: 'Articulat CF'; font-style: normal; font-weight: 900; font-display: swap; src: url('./assets/fonts/ArticulatCF-Heavy.otf') format('opentype'); }
+@font-face { font-family: 'Articulat CF'; font-style: italic; font-weight: 100; font-display: swap; src: url('./assets/fonts/ArticulatCF-ThinOblique.otf') format('opentype'); }
+@font-face { font-family: 'Articulat CF'; font-style: italic; font-weight: 200; font-display: swap; src: url('./assets/fonts/ArticulatCF-ExtraLightOblique.otf') format('opentype'); }
+@font-face { font-family: 'Articulat CF'; font-style: italic; font-weight: 300; font-display: swap; src: url('./assets/fonts/ArticulatCF-LightOblique.otf') format('opentype'); }
+@font-face { font-family: 'Articulat CF'; font-style: italic; font-weight: 400; font-display: swap; src: url('./assets/fonts/ArticulatCF-RegularOblique.otf') format('opentype'); }
+@font-face { font-family: 'Articulat CF'; font-style: italic; font-weight: 500; font-display: swap; src: url('./assets/fonts/ArticulatCF-MediumOblique.otf') format('opentype'); }
+@font-face { font-family: 'Articulat CF'; font-style: italic; font-weight: 600; font-display: swap; src: url('./assets/fonts/ArticulatCF-DemiBoldOblique.otf') format('opentype'); }
+@font-face { font-family: 'Articulat CF'; font-style: italic; font-weight: 700; font-display: swap; src: url('./assets/fonts/ArticulatCF-BoldOblique.otf') format('opentype'); }
+@font-face { font-family: 'Articulat CF'; font-style: italic; font-weight: 800; font-display: swap; src: url('./assets/fonts/ArticulatCF-ExtraBoldOblique.otf') format('opentype'); }
+@font-face { font-family: 'Articulat CF'; font-style: italic; font-weight: 900; font-display: swap; src: url('./assets/fonts/ArticulatCF-HeavyOblique.otf') format('opentype'); }
+
+:root {
+  color: var(--main-text);
+  background: #f4f6f6;
+  font-family:
+    'Articulat CF', Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  /* Interface-settings theme tokens. Defaults equal the colors the app already used,
+     so nothing changes visually until the user edits them in Settings → Interface.
+     --accent-rgb mirrors --accent for the translucent accent glows. */
+  --accent: #71ac88;
+  --accent-rgb: 113, 172, 136;
+  --pane: #ffffff;
+  --chips: #1c2024;
+  --sidebar: #f3f5f5;
+  --main-content: #2f3438;
+  --sub-content: #8e9497;
+  --main-text: #202326;
+  /* Per-surface tokens (default = today's light colors, so light is unchanged). */
+  --chat-bg: #ffffff;
+  --composer-bg: #ffffff;
+  --composer-border: #dadede;
+  --chip-bg: #ffffff;
+  --chip-border: #00000033;
+  --sidebar-active: #e6e9e9;
+  --pill-bg: #ffffff;
+  --pill-border: #e0e3e3;
+  --run-pill-text: #666c70;
+  --run-pill-hover-bg: #ffffff;
+  --run-pill-hover-border: #d4d8d8;
+  --run-pill-hover-text: #34393c;
+  --canvas-bg: #fcfcfb;
+  --canvas-border: #e6e9e9;
+  --canvas-header-border: #eef0f0;
+  --right-bar-bg: #f3f5f5;
+  --terminal-bg: #ffffff;
+  --chip-unselected-bg: #d9dcdc;
+  --chip-unselected-text: #6b7176;
+  --message-bg: #f1f1f1;
+  --chip-selected-text: #ffffff;
+  --sidebar-hover: #e9ecec;
+  --workspace-bar-bg: #f5f5f5;
+  --workspace-picker-bg: #ffffff;
+  --workspace-picker-border: #d7dbdb;
+  --workspace-picker-text: #23272a;
+  --workspace-picker-muted: #8d9497;
+  --workspace-picker-placeholder: #93989b;
+  --workspace-picker-hover-bg: #f0f1f1;
+  --workspace-picker-divider: #e6e8e8;
+  --workspace-picker-icon: #5f666a;
+  --workspace-picker-check: #5f666a;
+  --send-button-bg: #1c2024;
+  --send-button-text: #ffffff;
+  --file-chip-bg: #fbfbfa;
+  --file-chip-border: #e6e8e8;
+  --file-chip-text: #2b2f31;
+  --file-chip-hover-bg: #f3f4f3;
+  --attachment-pill-bg: #f7f7f6;
+  --attachment-pill-border: #e2e3e3;
+  --attachment-pill-text: #4a4f52;
+  --attachment-pill-hover-bg: #ededec;
+  --attachment-pill-icon: #8b9296;
+  --soul-card-bg: #ffffff;
+  --soul-title-text: #618c6f;
+  --soul-subtitle-text: #8a9296;
+  --soul-header-border: #00000012;
+  --soul-close-text: #2b2f32;
+  --soul-close-hover-text: #111315;
+  --soul-body-text: var(--main-text);
+  --soul-save-bg: #1c1f22;
+  --soul-save-text: #ffffff;
+  --soul-save-hover-bg: #000000;
+  --soul-save-saved-bg: #5f8c66;
+  --soul-save-saved-text: #ffffff;
+  --sidebar-text: #3c4246;
+  --sidebar-item-text: #33383c;
+  --sidebar-item-visible-text: #272c30;
+  /* Layout dividers — light: hairline grays; dark: 20% white so they read as faint. */
+  --divider: #e6e8e8;
+  --divider-edge: #d9dddd;
+  /* Right-bar surfaces — light: white chrome/paper; dark: matches the bar like the sidebar. */
+  --rb-surface: #ffffff;
+  --rb-text: #24282b;
+  --rb-tab: #f2f3f3;
+  --rb-tab-active: #e7eaea;
+  /* 'Updated' pill (the green 'Update' state is constant and hardcoded). */
+  --update-done-bg: #e7e9e9;
+  --update-done-text: #9aa1a5;
+  /* The user's typed text in the composer (distinct from --main-text). */
+  --composer-text: #232629;
+  /* Markdown-rendered code: inline chips + fenced blocks (text inherits the surface). */
+  --md-code-bg: #f0f2f2;
+  --md-pre-bg: #f6f8fa;
+  /* Model picker: the composer trigger text + the drop-up popup (bg, items, toggle). */
+  --menu-bg: #ffffff;
+  --menu-border: #e0e3e3;
+  --menu-text: #2a2e31;
+  --menu-hover: #eef2f6;
+  --menu-divider: #ededed;
+  --menu-empty: #b9bec0;
+  --menu-toggle-off: #cbd5e1;
+  --menu-toggle-on: #111827;
+  /* Image-batch gallery: the framed preview/modal surface + thumb/shimmer placeholders.
+     (Borders reuse --pill-border; the expand pill reuses --send-button-*.) */
+  --gallery-surface: #ffffff;
+  --gallery-thumb-bg: #f4f5f5;
+  --gallery-shimmer-hi: #e7e9e9;
+  /* Right-bar code/markdown viewer tokens. Light values match the existing design. */
+  --code-muted: #8b9296;
+  --code-muted-2: #9aa1a5;
+  --code-error: #b3541f;
+  --code-action-hover-bg: #ebeeee;
+  --code-action-hover-text: #4a4f52;
+  --code-gutter-text: #b3b9bd;
+  --code-gutter-bg: #ffffff;
+  --code-added-bg: #e6f5ec;
+  --code-added-text: #2f8f5b;
+  --code-deleted-bg: #fdecea;
+  --code-deleted-text: #c0392b;
+  --code-diff-hunk-bg: #f1f3f3;
+  --code-diff-hunk-text: #6b7176;
+  --md-quote-border: #d9dddd;
+  --md-quote-text: #6b7176;
+  --md-table-border: #e2e5e5;
+  --md-link: #2f6f4f;
+  --syntax-comment: #6a737d;
+  --syntax-keyword: #d73a49;
+  --syntax-string: #032f62;
+  --syntax-title: #6f42c1;
+  --syntax-attr: #005cc5;
+  --syntax-built-in: #e36209;
+  --syntax-literal: #005cc5;
+  --syntax-number: #005cc5;
+  --syntax-meta: #586069;
+}
+
+html[data-theme='dark'] {
+  --canvas-header-border: rgba(255, 255, 255, 0.055);
+  --code-muted: #858b91;
+  --code-muted-2: #7b838a;
+  --code-error: #eea071;
+  --code-action-hover-bg: #2a2f34;
+  --code-action-hover-text: #d7dbde;
+  --code-gutter-text: #687079;
+  --code-gutter-bg: #1a1c1f;
+  --code-added-bg: #173425;
+  --code-added-text: #7fcea0;
+  --code-deleted-bg: #3a2020;
+  --code-deleted-text: #ee8e84;
+  --code-diff-hunk-bg: #22272d;
+  --code-diff-hunk-text: #98a1aa;
+  --md-quote-border: #3a4046;
+  --md-quote-text: #a2a9af;
+  --md-table-border: #333940;
+  --md-link: #8fcfa8;
+  --syntax-comment: #8b949e;
+  --syntax-keyword: #ff7b72;
+  --syntax-string: #a5d6ff;
+  --syntax-title: #d2a8ff;
+  --syntax-attr: #79c0ff;
+  --syntax-built-in: #ffa657;
+  --syntax-literal: #79c0ff;
+  --syntax-number: #79c0ff;
+  --syntax-meta: #c9d1d9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Global corner smoothing (Figma-style squircle) for every rounded corner —
+   current and future. corner-shape only takes effect where a border-radius exists,
+   so this leaves square elements untouched. K runs 1 (round) → 2 (squircle); 60%
+   smoothing ≈ superellipse(1.4). Requires Chromium ≥139 (Electron 42 is newer);
+   on older engines it's ignored and corners stay plain round. */
+*,
+*::before,
+*::after {
+  corner-shape: superellipse(1.4);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 480px;
+  min-height: 680px;
+  background: #f4f6f6;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+.app-shell {
+  display: grid;
+  /* Per-bar column widths as variables so left/right collapse independently while
+     the single grid-template-columns transition still animates the push. */
+  --left-col: 310px;
+  --right-col: 0px;
+  grid-template-columns: var(--left-col) minmax(0, 1fr) var(--right-col);
+  grid-template-rows: minmax(0, 1fr);
+  height: 100vh;
+  overflow: hidden;
+  background: var(--pane);
+  /* Animate the columns so the main field smoothly makes room / reclaims it as the
+     docked bars push in / slide out. */
+  transition: grid-template-columns 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.app-shell.sidebar-collapsed {
+  --left-col: 0px;
+}
+
+.app-shell.rightbar-docked {
+  --right-col: var(--right-bar-width, 50vw);
+}
+
+.sidebar {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1;
+  /* Fixed width so the content never reflows while the column animates — it slides
+     as a rigid panel via transform instead of squishing. */
+  width: 310px;
+  display: grid;
+  grid-template-rows: 64px auto minmax(0, 1fr) auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  border-right: 1px solid var(--divider-edge);
+  background: var(--sidebar);
+  transition:
+    transform 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Docked collapse: slide the whole panel out to the left (clipped by app-shell
+   overflow) in sync with the column closing. */
+.sidebar-collapsed .sidebar {
+  border-right: 0;
+  transform: translateX(-100%);
+}
+
+/* Narrow widths (auto-collapsed): the sidebar becomes a left overlay drawer. It sits
+   off-screen by default and slides in over the main content when opened, instead of
+   pushing it. The column stays 0 so the main field uses the full width underneath. */
+.app-shell.sidebar-drawer .sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 1100;
+  transform: translateX(-100%);
+}
+
+/* Edge border + drop shadow only while the drawer is actually slid in, so nothing
+   bleeds onto the main field when it's parked off-screen. */
+.app-shell.sidebar-overlay-open .sidebar {
+  transform: translateX(0);
+  border-right: 1px solid var(--divider-edge);
+  box-shadow: 0 18px 60px rgba(15, 20, 24, 0.28);
+}
+
+/* Dimming backdrop behind the drawer (drawer mode only). */
+.sidebar-overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background: rgba(28, 31, 32, 0.34);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-overlay-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Right bar — mirrors the sidebar (docks on the right, slides as a rigid panel,
+   becomes a right-side overlay drawer when there's no room). Blank for now. */
+.right-bar {
+  grid-column: 3;
+  grid-row: 1;
+  /* Docked: the grid item stretches to --right-col (50vw). Drawer mode sets an
+     explicit 80vw below. */
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--divider-edge);
+  background: var(--right-bar-bg);
+  /* Closed by default: parked off-screen to the right. */
+  transform: translateX(100%);
+  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.right-bar-empty {
+  margin: auto;
+  padding: 24px;
+  color: var(--code-muted-2);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Right-bar file viewer */
+.file-viewer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.file-viewer-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--divider);
+  background: var(--rb-surface);
+}
+
+.file-viewer-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--rb-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-viewer-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+}
+
+.file-viewer-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  color: var(--code-muted);
+  cursor: pointer;
+}
+
+.file-viewer-actions button:hover {
+  background: var(--code-action-hover-bg);
+  color: var(--code-action-hover-text);
+}
+
+.file-viewer-actions .ui-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.file-viewer-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  background: var(--rb-surface);
+}
+
+.file-viewer-loading,
+.file-viewer-error {
+  padding: 18px 20px;
+  font-size: 13px;
+  color: var(--code-muted-2);
+}
+
+.file-viewer-error {
+  color: var(--code-error);
+  overflow-wrap: anywhere;
+}
+
+.file-webview {
+  /* Electron <webview> ignores height:100% in flex/auto contexts, collapsing to a
+     short strip. Absolute-fill the (full-height) viewer body instead. */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Right bar = a multi-tab pane (chips switch tabs, like the terminal panel). */
+.right-pane {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.right-pane-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  height: 64px;
+  box-sizing: border-box;
+  /* Leave the same fixed-control slot as the main header, so tab actions never sit
+     underneath the global right-bar toggle. */
+  padding: 0 66px 0 12px;
+  border-bottom: 1px solid var(--divider);
+  background: var(--rb-surface);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.right-pane-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  max-width: 220px;
+  height: 42px;
+  padding: 0 8px 0 12px;
+  border-radius: 10px;
+  background: var(--rb-tab);
+  color: var(--rb-text);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: box-shadow 140ms ease, background 140ms ease;
+}
+
+.right-pane-tab.active {
+  background: var(--rb-tab-active);
+  color: var(--rb-text);
+}
+
+/* The webview pane is selected/focused — glow green so it's clear cmd+/- etc. act
+   on the embedded page. */
+.right-pane-tab.webview-focused {
+  box-shadow: 0 0 0 1.5px var(--accent), 0 0 10px rgba(var(--accent-rgb), 0.55);
+}
+
+.right-pane-tab .ui-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  color: var(--code-muted);
+}
+
+.right-pane-tab-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.right-pane-tab-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  color: var(--code-muted-2);
+  cursor: pointer;
+}
+
+.right-pane-tab-close:hover {
+  background: rgba(127, 130, 134, 0.18);
+  color: var(--rb-text);
+}
+
+.right-pane-tab-close .ui-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.right-pane-tabs-spacer {
+  flex: 1 1 auto;
+}
+
+.right-pane-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+}
+
+.right-pane-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--code-muted);
+  cursor: pointer;
+}
+
+.right-pane-actions button:hover {
+  background: var(--code-action-hover-bg);
+  color: var(--code-action-hover-text);
+}
+
+.right-pane-actions .ui-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.right-pane-bodies {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.right-pane-body {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  background: var(--rb-surface);
+  display: none;
+}
+
+.right-pane-body.active {
+  display: block;
+}
+
+/* Full-file code view (highlighted) with per-line change markers. */
+.code-file {
+  height: 100%;
+  overflow: auto;
+  padding: 8px 0;
+  font-family: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--rb-text);
+  background: var(--rb-surface);
+}
+
+.code-line {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+}
+
+.code-ln {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  flex: 0 0 auto;
+  width: 52px;
+  padding: 0 12px 0 10px;
+  text-align: right;
+  color: var(--code-gutter-text);
+  background: var(--code-gutter-bg);
+  user-select: none;
+}
+
+.code-line-text {
+  flex: 1 1 auto;
+  white-space: pre;
+  padding-right: 18px;
+}
+
+.code-file .hljs-comment,
+.code-file .hljs-quote { color: var(--syntax-comment); }
+.code-file .hljs-keyword,
+.code-file .hljs-selector-tag,
+.code-file .hljs-subst { color: var(--syntax-keyword); }
+.code-file .hljs-string,
+.code-file .hljs-doctag,
+.code-file .hljs-template-variable { color: var(--syntax-string); }
+.code-file .hljs-title,
+.code-file .hljs-section,
+.code-file .hljs-selector-id { color: var(--syntax-title); }
+.code-file .hljs-attr,
+.code-file .hljs-attribute,
+.code-file .hljs-name,
+.code-file .hljs-selector-class { color: var(--syntax-attr); }
+.code-file .hljs-built_in,
+.code-file .hljs-type,
+.code-file .hljs-class .hljs-title { color: var(--syntax-built-in); }
+.code-file .hljs-literal,
+.code-file .hljs-variable,
+.code-file .hljs-symbol,
+.code-file .hljs-bullet { color: var(--syntax-literal); }
+.code-file .hljs-number,
+.code-file .hljs-regexp { color: var(--syntax-number); }
+.code-file .hljs-meta { color: var(--syntax-meta); }
+
+.code-added {
+  background: var(--code-added-bg);
+}
+
+.code-added .code-ln {
+  color: var(--code-added-text);
+  background: var(--code-added-bg);
+}
+
+.code-deleted {
+  background: var(--code-deleted-bg);
+}
+
+.code-deleted .code-ln {
+  color: var(--code-deleted-text);
+  background: var(--code-deleted-bg);
+}
+
+/* Unified-diff view (VS Code-style added/removed lines). */
+.diff-body {
+  font-family: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  padding: 6px 0;
+}
+
+.diff-line {
+  display: flex;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.diff-gutter {
+  flex: 0 0 auto;
+  width: 22px;
+  text-align: center;
+  color: var(--code-muted-2);
+  user-select: none;
+}
+
+.diff-text {
+  flex: 1 1 auto;
+  padding-right: 12px;
+}
+
+.diff-add {
+  background: var(--code-added-bg);
+}
+
+.diff-add .diff-gutter {
+  color: var(--code-added-text);
+}
+
+.diff-del {
+  background: var(--code-deleted-bg);
+}
+
+.diff-del .diff-gutter {
+  color: var(--code-deleted-text);
+}
+
+.diff-hunk {
+  padding: 2px 12px;
+  margin: 4px 0;
+  color: var(--code-diff-hunk-text);
+  background: var(--code-diff-hunk-bg);
+  font-family: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+}
+
+/* Markdown render — element styles shared by the right-bar panel (.markdown-body)
+   and assistant chat messages (.assistant-message-content); both carry .md-render. */
+.markdown-body {
+  padding: 18px 20px;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--rb-text);
+}
+
+.md-render {
+  overflow-wrap: anywhere;
+}
+
+/* Assistant text is now real markdown blocks, not preformatted text. */
+.assistant-message-content.md-render {
+  white-space: normal;
+  /* Chat markdown inherits the compact message line-height; give soft-wrapped
+     lines a little more breathing room without increasing paragraph spacing. */
+  line-height: 1.56;
+}
+
+.md-render > :first-child {
+  margin-top: 0;
+}
+
+.md-render > :last-child {
+  margin-bottom: 0;
+}
+
+.md-render h1,
+.md-render h2,
+.md-render h3,
+.md-render h4 {
+  margin: 1.2em 0 0.5em;
+  line-height: 1.3;
+}
+
+.md-render h1 { font-size: 1.2em; }
+.md-render h2 { font-size: 1.1em; }
+.md-render h3 { font-size: 1.05em; }
+
+.md-render p,
+.md-render ul,
+.md-render ol,
+.md-render blockquote {
+  margin: 0.6em 0;
+}
+
+.md-render ul,
+.md-render ol {
+  padding-left: 1.4em;
+}
+
+.md-render li + li {
+  margin-top: 0.36em;
+}
+
+.md-render code {
+  font-family: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--md-code-bg);
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+}
+
+.md-render pre {
+  background: var(--md-pre-bg);
+  padding: 12px 14px;
+  border-radius: 8px;
+  overflow: auto;
+}
+
+.md-render pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.md-render blockquote {
+  border-left: 3px solid var(--md-quote-border);
+  padding-left: 12px;
+  color: var(--md-quote-text);
+}
+
+.md-render hr {
+  border: 0;
+  border-top: 2px solid var(--md-table-border);
+  opacity: 0.5;
+  margin: 1.1em 0;
+}
+
+.md-render table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.6em 0;
+}
+
+.md-render th,
+.md-render td {
+  border: 1px solid var(--md-table-border);
+  padding: 6px 10px;
+  text-align: left;
+}
+
+.md-render a {
+  color: var(--md-link);
+  text-decoration: underline;
+}
+
+.md-render img {
+  max-width: 100%;
+}
+
+.app-shell.rightbar-docked .right-bar {
+  transform: translateX(0);
+}
+
+/* Narrow widths (<800px): the right bar is an 80%-wide overlay drawer that doesn't
+   push the panes (off-screen until opened). */
+.app-shell.rightbar-drawer .right-bar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: var(--right-bar-width, 80vw);
+  height: 100vh;
+  z-index: 1100;
+  transform: translateX(100%);
+}
+
+.app-shell.rightbar-drawer-open .right-bar {
+  transform: translateX(0);
+  border-left: 1px solid var(--divider-edge);
+  box-shadow: -18px 0 60px rgba(15, 20, 24, 0.28);
+}
+
+.rightbar-overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background: rgba(28, 31, 32, 0.34);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.rightbar-overlay-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Embedded terminal panel: slides up at the bottom of the workspace, shrinking the
+   session content row above it. */
+.terminal-panel {
+  grid-row: 3;
+  position: relative;
+  height: var(--terminal-height, 300px);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #e2e5e5;
+  background: var(--terminal-bg);
+  overflow: hidden;
+  animation: terminal-slide-up 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Drag handles for the right pane (left edge) and terminal panel (top edge). */
+.right-bar-resize {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  z-index: 6;
+  cursor: col-resize;
+}
+
+.terminal-resize {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  z-index: 6;
+  cursor: row-resize;
+}
+
+.right-bar-resize:hover,
+.terminal-resize:hover {
+  background: rgba(var(--accent-rgb), 0.3);
+}
+
+/* Captures mouse events during a drag so a <webview> can't swallow them. */
+.resize-shield {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+
+.resize-shield.col {
+  cursor: col-resize;
+}
+
+.resize-shield.row {
+  cursor: row-resize;
+}
+
+@keyframes terminal-slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Slide back down on collapse (panel stays mounted until the animation ends). */
+.terminal-panel.closing {
+  animation: terminal-slide-down 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes terminal-slide-down {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+.terminal-tabs {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  padding: 0 10px;
+  background: #fff;
+}
+
+/* Self-contained rounded pill; the active one gets a soft gray fill. */
+.terminal-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 240px;
+  height: 30px;
+  padding: 0 6px 0 11px;
+  border-radius: 9px;
+  color: #6b7176;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.terminal-tab:hover {
+  background: #f3f5f5;
+}
+
+.terminal-tab.active {
+  background: #f0f1f1;
+  color: #1c2024;
+}
+
+.terminal-tab .ui-icon {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  opacity: 0.8;
+}
+
+.terminal-tab-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Per-tab close only appears on hover so the resting pill stays clean. */
+.terminal-tab-close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.terminal-tab:hover .terminal-tab-close {
+  opacity: 0.6;
+}
+
+.terminal-tab-close:hover {
+  opacity: 1;
+  background: rgba(127, 130, 134, 0.22);
+}
+
+.terminal-tab-close .ui-icon {
+  width: 12px;
+  height: 12px;
+}
+
+/* "+" add-terminal button. */
+.terminal-tab-add {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: transparent;
+  color: #8c9295;
+  cursor: pointer;
+}
+
+.terminal-tab-add:hover {
+  color: #4b5053;
+  background: #f3f5f5;
+}
+
+.terminal-tab-add .ui-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.terminal-tabs-spacer {
+  flex: 1 1 auto;
+}
+
+.terminal-panel-close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: transparent;
+  color: #8c9295;
+  cursor: pointer;
+}
+
+.terminal-panel-close:hover {
+  color: #4b5053;
+  background: rgba(127, 130, 134, 0.15);
+}
+
+.terminal-bodies {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #fff;
+}
+
+.terminal-view {
+  position: absolute;
+  inset: 0;
+  display: none;
+  padding: 8px 10px;
+}
+
+.terminal-view.active {
+  display: block;
+}
+
+.sidebar-chrome,
+.collapsed-chrome {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  -webkit-app-region: no-drag;
+}
+
+.sidebar-chrome {
+  gap: 14px;
+  padding-left: 18px;
+  padding-right: 16px;
+}
+
+.collapsed-chrome {
+  flex: 0 0 auto;
+  gap: 14px;
+  padding-left: 18px;
+}
+
+.host-electron .sidebar-chrome,
+.host-electron .collapsed-chrome {
+  padding-left: 148px;
+}
+
+.chrome-drag-fill,
+.session-drag-fill {
+  align-self: stretch;
+  min-width: 16px;
+  -webkit-app-region: drag;
+}
+
+/* The fixed update pill + sidebar toggle sit over the chrome's right side (x≈170–294).
+   End the drag region before them so they aren't a fixed overlay on a drag sibling
+   (Electron only carves no-drag out of a *nested* drag region). */
+.chrome-drag-fill {
+  flex: 1 1 auto;
+  margin-right: 132px;
+}
+
+.session-drag-fill {
+  flex: 1 1 auto;
+}
+
+/* When collapsed the sidebar is gone but the pinned update pill + toggle stay put over
+   the main header (x≈170–294); start the drag region past them so they stay clickable. */
+.app-shell.sidebar-collapsed .session-drag-fill {
+  margin-left: 300px;
+}
+
+.app-shell.sidebar-collapsed.host-electron .session-drag-fill {
+  margin-left: 300px;
+}
+
+.chrome-button,
+.session-close-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: transparent;
+  color: #8b9194;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.chrome-button:hover,
+.session-close-button:hover {
+  background: #e9ecec;
+  color: #4d5356;
+}
+
+.chrome-button.muted {
+  color: #b4b9bb;
+}
+
+.chrome-button .ui-icon,
+.session-close-button .ui-icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* App-update pill — a fixed app-chrome control left of the sidebar toggle. Anchored by a
+   fixed left, it grows rightward (Update → Updated) without ever reaching the toggle. */
+.app-update-button {
+  position: fixed;
+  top: 19px;
+  left: 170px;
+  z-index: 60;
+  height: 26px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 13px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+/* 'Update' — same green in light and dark (per spec, this state isn't re-themed). */
+.app-update-button.available {
+  background: #71ac88;
+  color: #fff;
+}
+
+.app-update-button.available:hover {
+  background: #67a07c;
+}
+
+/* 'Updated' — muted; tokenized so dark mode gets its own treatment. */
+.app-update-button.updated {
+  background: var(--update-done-bg);
+  color: var(--update-done-text);
+}
+
+.primary-nav {
+  display: grid;
+  gap: 5px;
+  padding: 18px 16px 38px;
+}
+
+.nav-button,
+.settings-button,
+.project-title,
+.session-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--sidebar-text);
+  cursor: pointer;
+  letter-spacing: 0;
+  text-align: left;
+}
+
+.session-item-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Running / finished-unseen sessions: bolder name so the status reads at a glance. */
+.session-item-title.active {
+  font-weight: 600;
+}
+
+/* Per-session status dot: idle ring, solid blue when finished-unseen, pulsing while running. */
+.session-dot {
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.session-dot.idle {
+  border: 1.5px solid rgba(60, 66, 70, 0.22);
+  background: transparent;
+}
+
+.session-dot.unseen {
+  background: var(--accent);
+  border: 1.5px solid var(--accent);
+}
+
+.session-dot.running {
+  background: var(--accent);
+  animation: session-dot-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes session-dot-pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.nav-button,
+.settings-button {
+  gap: 14px;
+  min-height: 38px;
+  padding: 0 8px;
+  font-size: 18px;
+  font-weight: 450;
+}
+
+.nav-button:hover,
+.settings-button:hover,
+.project-title:hover,
+.session-item:hover {
+  background: var(--sidebar-hover);
+}
+
+.ui-icon {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.sidebar-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 16px;
+}
+
+.sidebar-section {
+  margin-bottom: 36px;
+}
+
+.project-group + .project-group {
+  margin-top: 20px;
+}
+
+.sidebar-section h1 {
+  margin: 0 0 0 11px;
+  padding: 0 0 12px;
+  color: #a5aaad;
+  font-size: 16px;
+  font-weight: 470;
+  letter-spacing: 0;
+}
+
+.project-title {
+  gap: 8px;
+  min-height: 38px;
+  color: #697074;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.project-title .ui-icon {
+  width: 22px;
+  height: 22px;
+  transition: transform 140ms ease;
+}
+
+.project-group.collapsed .project-title .ui-icon {
+  transform: rotate(-90deg);
+}
+
+.project-title strong {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session-list {
+  display: grid;
+  gap: 3px;
+  margin-top: 8px;
+}
+
+.session-list.nested {
+  padding-left: 36px;
+}
+
+.session-list.nested .session-item {
+  padding-left: 0;
+}
+
+.session-item {
+  min-height: 36px;
+  overflow: hidden;
+  padding: 0 12px;
+  color: var(--sidebar-item-text);
+  font-size: 17px;
+  font-weight: 450;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session-item.visible {
+  color: var(--sidebar-item-visible-text);
+}
+
+.session-item.selected {
+  background: var(--sidebar-active);
+  color: var(--main-text);
+}
+
+/* Inline rename: double-clicking a session swaps its title for this input. Borderless and
+   padless, on the selected-row background, so it reads as the title text itself. */
+.session-item-edit {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--sidebar-active);
+  color: var(--main-text);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 450;
+  outline: none;
+}
+
+.session-context-menu {
+  position: fixed;
+  z-index: 80;
+  display: grid;
+  width: 156px;
+  padding: 6px;
+  border: 1px solid #dde1e1;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow:
+    0 14px 34px rgba(31, 34, 36, 0.14),
+    0 1px 2px rgba(31, 34, 36, 0.08);
+}
+
+.session-context-menu button {
+  min-height: 34px;
+  border-radius: 7px;
+  padding: 0 10px;
+  background: transparent;
+  color: #303539;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+  text-align: left;
+}
+
+.session-context-menu button:hover {
+  background: #eef0f0;
+}
+
+/* Two-step delete: "delete" slides left + fades out while a red "confirm delete"
+   slides in from the right + fades in. The second click performs the delete. */
+.session-context-menu button.menu-delete {
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-delete-default,
+.menu-delete-confirm {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  white-space: nowrap;
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+
+.menu-delete-default {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.menu-delete-confirm {
+  opacity: 0;
+  transform: translate(18px, -50%);
+  color: #d23f31;
+  font-weight: 600;
+}
+
+.menu-delete.confirming .menu-delete-default {
+  opacity: 0;
+  transform: translate(-18px, -50%);
+}
+
+.menu-delete.confirming .menu-delete-confirm {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.menu-delete.confirming:hover {
+  background: rgba(210, 63, 49, 0.09);
+}
+
+.settings-button {
+  margin: 12px 16px 20px;
+  width: calc(100% - 32px);
+}
+
+.main-page {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  display: grid;
+  /* header / session content / terminal panel (auto = 0 when no terminal open). */
+  grid-template-rows: 64px minmax(0, 1fr) auto;
+  min-height: 0;
+  min-width: 0;
+  background: var(--pane);
+}
+
+.session-header {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  border-bottom: 1px solid var(--divider);
+  background: var(--pane);
+  -webkit-app-region: no-drag;
+}
+
+.session-heading {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.session-view-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 30px;
+  border-radius: 8px;
+  padding: 2px;
+  background: transparent;
+  color: #9aa0a3;
+}
+
+.view-mode-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 26px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--sub-content);
+  cursor: pointer;
+}
+
+.view-mode-button:hover {
+  background: #eef0f0;
+  color: #555b5f;
+}
+
+.view-mode-button.active {
+  color: var(--main-content);
+}
+
+.view-mode-button:disabled {
+  cursor: default;
+  opacity: 0.16;
+}
+
+.view-mode-button:disabled:hover {
+  background: transparent;
+  color: inherit;
+}
+
+.view-mode-button .ui-icon {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.8;
+}
+
+.session-pane-title {
+  min-width: 0;
+  max-width: min(520px, 54vw);
+  overflow: hidden;
+  color: var(--main-text);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session-close-button {
+  margin-left: 16px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  /* Reserve the fixed right-bar toggle slot (icon 30 + gap 14 + edge 22) so the
+     view-mode icons do not sit underneath the app-chrome control. */
+  padding-right: 66px;
+  -webkit-app-region: no-drag;
+}
+
+/* Right-bar toggle mirrors the sidebar toggle: a fixed app-chrome control, outside
+   the pane contents, that stays pinned through open/collapse instead of riding inside
+   the right-bar tab strip. */
+.right-bar-toggle {
+  position: fixed;
+  top: 17px;
+  right: 22px;
+  z-index: 60;
+  -webkit-app-region: no-drag;
+}
+
+/* Sidebar toggle pinned to the screen's top-left (matches the old chrome offset, past
+   the traffic lights in Electron) — stays put through collapse/expand. */
+/* Pinned to the top-right of the sidebar's footprint (same x in web/electron, since the
+   sidebar is 310px wide in both). Its own fixed coordinate means it never moves with the
+   update pill's width or when the sidebar collapses. */
+.sidebar-toggle {
+  position: fixed;
+  top: 17px;
+  left: 264px;
+  z-index: 60;
+  -webkit-app-region: no-drag;
+}
+
+.main-content {
+  position: relative;
+  display: grid;
+  gap: 1px;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--divider);
+}
+
+.session-view-mode-1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Multi-view → single-view: the surviving pane fades and scales into place. */
+.main-content.single-enter .session-pane {
+  animation: pane-single-enter 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform-origin: center;
+}
+
+@keyframes pane-single-enter {
+  from {
+    opacity: 0.4;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.session-view-mode-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.session-view-mode-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.session-pane {
+  position: relative;
+  container-name: session-pane;
+  container-type: inline-size;
+  display: grid;
+  /* Explicit full-width column. Without it the implicit `auto` column collapses to
+     content width when an in-flow child (the composer) uses a percentage width,
+     squeezing the whole session into a narrow strip. */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--pane);
+}
+
+.session-pane.is-swapping {
+  box-shadow:
+    0 18px 44px rgba(31, 34, 36, 0.14),
+    inset 0 0 0 1px #d6dada;
+  will-change: transform;
+}
+
+.session-pane.selected {
+  box-shadow: inset 0 0 0 1px #d6dada;
+}
+
+/* Finished-unseen pane: a strong inner green glow, multiplied into the content
+   (not a pass-through overlay) so the indication reads clearly. */
+.session-pane.unseen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 30;
+  box-shadow: inset 0 0 12px 0 rgba(var(--accent-rgb), 0.95);
+  mix-blend-mode: multiply;
+}
+
+/* The pane being dragged fades while its drag image (the whole session) follows
+   the cursor — reads as the session being lifted out and moved. */
+.session-pane.dragging {
+  opacity: 0.4;
+}
+
+/* Applied for a single frame to round the drag-image snapshot (the pane already
+   clips with overflow:hidden); reverted right after so the in-grid pane is square. */
+.session-pane.drag-ghost {
+  border-radius: 18px;
+}
+
+/* The former topbar, now a floating rounded chip pinned over the session window. */
+.session-chip {
+  position: absolute;
+  top: 10px;
+  /* Match the composer width, centered. Transform-centering avoids any
+     over-constrained abs-pos margin ambiguity. */
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(796px, calc(100% - 64px));
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 7px 0 18px;
+  border-radius: 21px;
+  /* Always-present transparent border so state changes only animate border-color
+     (no width jump / no layout shift between bordered and borderless variants). */
+  border: 1.5px solid transparent;
+  cursor: grab;
+  user-select: none;
+  box-shadow: 0 6px 18px rgba(15, 20, 24, 0.1);
+  /* Smoothly cross-fade between states (selected / unseen / unselected / blank).
+     Transform and width are intentionally excluded so dragging and pane resizes
+     stay 1:1 with no lag. */
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+
+.session-chip:active {
+  cursor: grabbing;
+}
+
+.session-chip-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+
+.session-chip-close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+.session-chip-close:hover {
+  opacity: 1;
+  background: rgba(127, 130, 134, 0.2);
+}
+
+.session-chip-close .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Terminal button sits just left of the close button, at half opacity. */
+.session-chip-terminal {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 140ms ease;
+}
+
+.session-chip-terminal:hover {
+  opacity: 0.85;
+  background: rgba(127, 130, 134, 0.2);
+}
+
+.session-chip-terminal .ui-icon {
+  width: 17px;
+  height: 17px;
+}
+
+/* State variants (specificity: blank.selected beats selected). */
+.session-chip.selected {
+  background: var(--chips);
+  color: var(--chip-selected-text);
+}
+
+.session-chip.unseen {
+  background: var(--accent);
+  color: #fff;
+}
+
+.session-chip.unselected {
+  background: var(--chip-unselected-bg);
+  color: var(--chip-unselected-text);
+  box-shadow: none;
+}
+
+.session-chip.blank {
+  background: var(--chip-bg);
+  color: #aab0b3;
+  /* Unselected: no shadow — a faint 1px black border at 30% opacity stands in for it. */
+  border: 1px solid var(--chip-border);
+  box-shadow: none;
+}
+
+.session-chip.blank.selected {
+  color: var(--main-text);
+  border-color: transparent;
+  box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.3);
+}
+
+.session-pane-body {
+  display: grid;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  place-items: center;
+  padding: 0;
+  background: var(--pane);
+}
+
+.session-pane:not(.selected):not(.composer-exiting) .session-pane-body {
+  padding: 0;
+  background: color-mix(in srgb, var(--pane) 98%, #000);
+}
+
+.session-pane-body.chat-pane-body {
+  /* The base rule centers its child (place-items: center), which shrinks the
+     chat-session to content width — a narrow centered strip. For chat we must
+     stretch the child to the full pane width instead. Use an explicit full-width
+     stretch grid rather than `display: block` so the centering is positively
+     overridden (block + inherited place-items proved fragile). */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  justify-items: stretch;
+  align-items: stretch;
+  overflow: hidden;
+  padding: 0;
+  background: var(--pane);
+}
+
+.session-pane:not(.selected):not(.composer-exiting) .session-pane-body.chat-pane-body {
+  background: color-mix(in srgb, var(--pane) 98%, #000);
+}
+
+.chat-session {
+  display: grid;
+  /* Explicit full-width column: an implicit `auto` column collapses to content
+     width when a child (the dock) sizes itself with a percentage, which would
+     squeeze the whole thread/composer into a narrow centered strip. */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  background: var(--chat-bg);
+}
+
+.chat-session.selected,
+.chat-session:has(.chat-dock) {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.chat-scroll {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.chat-thread {
+  display: grid;
+  gap: 34px;
+  justify-items: stretch;
+  /* Same cap at every width so the side margins don't change crossing 960px. */
+  width: min(760px, calc(100% - 96px));
+  margin: 0 auto;
+  /* Extra top padding so the first message clears the floating session chip. */
+  padding: 66px 0 52px;
+}
+
+.chat-message {
+  width: 100%;
+  min-width: 0;
+  color: var(--main-text);
+  font-size: 19px;
+  font-weight: 430;
+  letter-spacing: 0;
+  line-height: 1.48;
+  transition: opacity 160ms ease, filter 160ms ease;
+}
+
+.chat-message.history-dimmed {
+  opacity: 0.34;
+  filter: grayscale(0.2);
+}
+
+.chat-message.editing-target .user-message-bubble {
+  box-shadow: 0 0 0 1px rgba(32, 35, 38, 0.16);
+}
+
+.chat-message.user {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.user-message-bubble {
+  position: relative;
+  margin-left: auto;
+  max-width: min(720px, 74%);
+  border-radius: 24px;
+  padding: 16px 20px;
+  background: var(--message-bg);
+  color: var(--main-text);
+}
+
+.user-message-bubble-content {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.user-message-bubble.collapsible {
+  padding-bottom: 34px;
+}
+
+.user-message-bubble.collapsed .user-message-bubble-content {
+  max-height: calc(1.48em * 11);
+  overflow: hidden;
+}
+
+.user-message-bubble.collapsed::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5.2em;
+  border-radius: 0 0 24px 24px;
+  background: linear-gradient(to bottom, rgba(242, 242, 242, 0), var(--message-bg) 60%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.user-message-expand-button {
+  position: absolute;
+  left: 18px;
+  bottom: 8px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(30, 34, 38, 0.3);
+  cursor: pointer;
+  transition: color 140ms ease, transform 140ms ease;
+}
+
+.user-message-expand-button:hover {
+  color: rgba(30, 34, 38, 0.6);
+}
+
+.user-message-expand-button[aria-expanded='true'] {
+  transform: none;
+}
+
+.user-message-expand-button .ui-icon {
+  width: 18px;
+  height: 18px;
+  transition: transform 140ms ease;
+}
+
+.user-message-expand-button[aria-expanded='true'] .ui-icon {
+  transform: rotate(180deg);
+}
+
+.user-message-expand-button span {
+  font-size: 15px;
+  font-weight: 450;
+  letter-spacing: 0.005em;
+  line-height: 0.9;
+}
+
+.user-message-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 7px;
+  margin-right: 8px;
+  min-height: 28px;
+  color: rgba(32, 35, 38, 0.42);
+}
+
+.user-message-version-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: 4px;
+  color: rgba(32, 35, 38, 0.48);
+  font-size: 14px;
+  font-weight: 520;
+  line-height: 1;
+}
+
+.user-message-action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: color 140ms ease, background 140ms ease, transform 140ms ease;
+}
+
+.user-message-action-button:hover:not(:disabled) {
+  background: rgba(32, 35, 38, 0.06);
+  color: rgba(32, 35, 38, 0.72);
+}
+
+.user-message-action-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.user-message-action-button:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.user-message-action-button .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.user-message-version-picker .user-message-action-button {
+  width: 22px;
+  height: 22px;
+}
+
+.user-message-version-picker .user-message-action-button .ui-icon {
+  width: 17px;
+  height: 17px;
+}
+
+/* Attachment pills sit above the user's text and hide the raw file path. */
+.attachment-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  max-width: min(720px, 74%);
+}
+
+.attachment-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 220px;
+  padding: 6px 11px;
+  border: 1px solid var(--attachment-pill-border);
+  border-radius: 999px;
+  background: var(--attachment-pill-bg);
+  color: var(--attachment-pill-text);
+  font-family: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+
+.attachment-pill:hover {
+  background: var(--attachment-pill-hover-bg);
+}
+
+.attachment-pill .ui-icon {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  color: var(--attachment-pill-icon);
+}
+
+.attachment-pill-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Clicking a pill dims the pane and renders the image, capped at the pane width
+   and 280px tall. */
+.attachment-preview-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 20, 24, 0.5);
+}
+
+.attachment-preview-frame {
+  max-width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.32);
+}
+
+.attachment-preview-img {
+  display: block;
+  max-width: 100%;
+  max-height: 280px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.attachment-preview-loading {
+  width: 220px;
+  height: 150px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.attachment-preview-failed {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+  background: #fff;
+  border-radius: 12px;
+  color: #b3541f;
+  font-size: 13px;
+  max-width: 420px;
+}
+
+.attachment-preview-reason {
+  color: #9aa1a5;
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+
+.chat-message.assistant {
+  justify-self: stretch;
+  width: 100%;
+}
+
+.assistant-message-content {
+  max-width: 920px;
+  color: var(--main-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* While the answer is streaming, the newest lines emerge from a soft gradient at the
+   bottom edge — a light "fog clearing" reveal. Pure CSS mask, no per-token work; it
+   drops the instant the turn finishes (.pending is removed) so settled text reads at
+   full opacity. */
+.chat-message.assistant.pending .assistant-message-content {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.4em), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 2.4em), transparent);
+}
+
+/* Inline-rendered generated images (data URLs from artifact storage). */
+.artifact-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.artifact-image {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 420px;
+}
+
+.artifact-image-frame {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.artifact-image img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid #e6e8e8;
+  background: #f6f7f7;
+  cursor: zoom-in;
+}
+
+/* Hover "queue" button for a lone (non-gallery) image — matches the gallery thumb. */
+.artifact-image-queue {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #fff;
+  color: #1c2024;
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: 0 6px 22px rgba(15, 20, 24, 0.28);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+.artifact-image-frame:hover .artifact-image-queue {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.artifact-image figcaption {
+  font-size: 12px;
+  color: #9aa1a5;
+  font-family: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.artifact-image.loading {
+  font-size: 13px;
+  color: #9aa1a5;
+}
+
+.artifact-image.failed figcaption {
+  color: #b3541f;
+}
+
+/* Non-image generated files (audio, etc.) — a clickable chip that opens the file. */
+.artifact-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--file-chip-border);
+  border-radius: 10px;
+  background: var(--file-chip-bg);
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--file-chip-text);
+  cursor: pointer;
+}
+
+.artifact-file:hover {
+  background: var(--file-chip-hover-bg);
+}
+
+.artifact-file .ui-icon {
+  width: 16px;
+  height: 16px;
+  color: #8b9296;
+}
+
+/* Curated per-turn output files: cards beneath the assistant text, above the pill. */
+.output-files {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.output-file-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+  border: 1px solid var(--file-chip-border);
+  border-radius: 12px;
+  background: var(--file-chip-bg);
+  max-width: 520px;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.output-file-card:hover {
+  background: var(--file-chip-hover-bg);
+  border-color: #dde0e0;
+}
+
+.output-file-card:focus-visible {
+  outline: 2px solid rgba(var(--accent-rgb), 0.6);
+  outline-offset: 1px;
+}
+
+.output-file-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 9px;
+  background: #eef1f0;
+  color: #fff;
+}
+
+/* Live local-URL preview card (opens in the right-bar webview). */
+.preview-card .output-file-icon {
+  background: #e8eef5;
+  color: #3f6fae;
+}
+
+.output-file-icon .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.output-file-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.output-file-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--file-chip-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.output-file-sub {
+  font-size: 12px;
+  color: #9aa1a5;
+}
+
+/* Bare folder icon (no fill, no stroke) — reveals the file in the session folder. */
+.output-file-folder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  padding: 4px;
+  background: none;
+  border: none;
+  color: #9aa1a5;
+  cursor: pointer;
+  transition: color 140ms ease;
+}
+
+.output-file-folder:hover {
+  color: var(--accent);
+}
+
+.output-file-folder .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.output-sandbox-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  font-family: inherit;
+  font-size: 12.5px;
+  color: #9aa1a5;
+  background: transparent;
+  border: none;
+  padding: 2px 0;
+  cursor: pointer;
+}
+
+.output-sandbox-link:hover {
+  color: var(--accent);
+}
+
+.output-sandbox-link .ui-icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* Live image-batch gallery: a horizontal strip that fills in as images land. */
+.image-gallery {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.image-gallery-header {
+  font-size: 14px;
+  color: #9aa1a5;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Collapsed preview card: clips to ~1.5 rows so the chat isn't flooded; a white
+   veil + floating expand button sit over the lower edge. */
+.image-gallery-preview {
+  position: relative;
+  background: var(--gallery-surface);
+  border: 1px solid var(--pill-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(15, 20, 24, 0.06);
+  overflow: hidden;
+}
+
+.image-gallery-preview.clipped {
+  max-height: 270px;
+}
+
+/* Rows-of-N grid (N = wave size): images fill in left-to-right, top-to-bottom. */
+.image-gallery-grid-inline {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+}
+
+/* White fade ("bright shadow"): an opacity-gradient box, lifted above the thumbs
+   (z-index) but click-through, hiding all but the first row + a peek of the next. */
+.image-gallery-veil {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60%;
+  background: linear-gradient(to bottom, transparent, var(--gallery-surface) 78%);
+  /* Click-through so hovering anywhere on a thumbnail still reveals its queue btn. */
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gallery-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  padding: 0;
+  border: 1px solid var(--pill-border);
+  border-radius: 12px;
+  background: var(--gallery-thumb-bg);
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* "queue" pill revealed when hovering a thumbnail. */
+.gallery-thumb-queue {
+  position: absolute;
+  left: 50%;
+  /* Anchored by the button's bottom edge, sitting just above the image's bottom. */
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #fff;
+  color: #1c2024;
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: 0 6px 22px rgba(15, 20, 24, 0.28);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+.gallery-thumb:hover .gallery-thumb-queue {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gallery-thumb.loading {
+  cursor: default;
+  color: #aab0b3;
+  font-size: 14px;
+}
+
+.gallery-thumb-ph {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(100deg, var(--gallery-thumb-bg) 30%, var(--gallery-shimmer-hi) 50%, var(--gallery-thumb-bg) 70%);
+  background-size: 200% 100%;
+  animation: gallery-shimmer 1.4s ease infinite;
+}
+
+@keyframes gallery-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Queue popup: dims the screen, shows the picked image (with a bright white glow)
+   and hosts the composer beneath it. */
+/* Scoped to the session pane (its container-type makes it the containing block +
+   stacking context), so it dims and centers over that pane — not the whole screen. */
+.queue-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* No horizontal padding so the stack's 100% equals the pane width below. */
+  padding: 24px 0;
+  background: rgba(28, 31, 32, 0.34);
+}
+
+.queue-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  /* Reactive to the pane: 2/3 of what the session composer would be there
+     (min(824, pane − 64)), floored at 380px. Image + composer both fill this. */
+  width: max(380px, calc(min(824px, 100% - 64px) * 2 / 3));
+}
+
+/* fit-content so the frame wraps the image's *actual* rendered box (after max-width/
+   max-height) — the mask canvas overlays it with inset:0 and stays pixel-aligned. */
+.queue-image-frame {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 22px;
+  box-shadow: 0 0 24px rgba(255, 255, 255, 1);
+}
+
+.queue-image-frame img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 56vh;
+  border-radius: 22px;
+}
+
+/* Mask paint layer: transparent until "Mask" is on, then a green-circle brush. Sized
+   in CSS to overlay the image; its internal resolution is the image's natural size. */
+.queue-mask-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  border-radius: 22px;
+  opacity: 0.3;
+  pointer-events: none;
+  touch-action: none;
+}
+
+.queue-mask-canvas.active {
+  pointer-events: auto;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Ccircle cx='22' cy='22' r='20' fill='%234caf5055' stroke='%234caf50' stroke-width='2'/%3E%3C/svg%3E") 22 22, crosshair;
+}
+
+.queue-mask-button {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 15px 0 13px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #7c8388;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(15, 20, 24, 0.22);
+}
+
+.queue-mask-button.active {
+  color: #4caf50;
+}
+
+.queue-image-loading {
+  width: 320px;
+  height: 320px;
+  max-width: 100%;
+  border-radius: 22px;
+  background: linear-gradient(100deg, var(--gallery-thumb-bg) 30%, var(--gallery-shimmer-hi) 50%, var(--gallery-thumb-bg) 70%);
+  background-size: 200% 100%;
+  animation: gallery-shimmer 1.4s ease infinite;
+}
+
+.queue-composer {
+  width: 100%;
+}
+
+/* Floats on top of the veil (higher z), overlapping the gallery's lower edge. */
+.image-gallery-expand {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 2;
+  padding: 9px 26px;
+  border: none;
+  border-radius: 999px;
+  background: var(--send-button-bg);
+  color: var(--send-button-text);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.image-gallery-expand:hover {
+  opacity: 0.88;
+}
+
+/* Expanded gallery: wrapping grid of thumbnails in a modal. */
+.image-gallery-modal {
+  /* Sized against the pane (the in-pane backdrop), not the viewport. */
+  width: min(1080px, calc(100% - 80px));
+  max-height: calc(100% - 80px);
+  display: flex;
+  flex-direction: column;
+  background: var(--gallery-surface);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* Scroll region: fills the modal below the header and scrolls when the grid
+   overflows (instead of the grid spilling out and getting clipped). */
+.image-gallery-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.image-gallery-grid {
+  /* In-flow scroll region: its content pushes the modal to its max-height, which
+     gives this a definite height so overflow-y actually scrolls. */
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  /* Fixed row height: the frame just grows by one row per N images and every cell
+     is identical — no content-driven (masonry) row sizing, no overlap. */
+  grid-auto-rows: 168px;
+  align-content: start;
+  gap: 12px;
+  padding: 18px;
+  overflow-y: auto;
+}
+
+/* "Bright shadow": the scrolled-away edge fades into the modal's white, hinting
+   there's more above/below. Shown only when actually scrollable in that direction. */
+.gallery-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 32px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease;
+  z-index: 2;
+}
+
+.gallery-fade.show {
+  opacity: 1;
+}
+
+.gallery-fade-top {
+  top: 0;
+  background: linear-gradient(to bottom, var(--gallery-surface) 12%, transparent);
+}
+
+.gallery-fade-bottom {
+  bottom: 0;
+  background: linear-gradient(to top, var(--gallery-surface) 12%, transparent);
+}
+
+.gallery-top-button {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 14px 0 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 4px 18px rgba(15, 20, 24, 0.2);
+  color: #2a2e31;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.gallery-top-button .ui-icon {
+  width: 14px;
+  height: 14px;
+  transform: rotate(180deg);
+}
+
+.image-gallery-grid .gallery-thumb {
+  /* Fill the fixed-height grid cell exactly (overrides the base 1/1 aspect, which
+     misbehaves for row-sizing inside a scrollable flex grid). */
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.chat-message.pending {
+  opacity: 0.96;
+}
+
+.chat-loading,
+.chat-error-message {
+  width: min(920px, 100%);
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.chat-loading {
+  color: #8e9497;
+}
+
+.chat-error-message {
+  border: 1px solid #efc8c5;
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #fff8f8;
+  color: #a63732;
+}
+
+.chat-composer-shell {
+  justify-self: center;
+  width: min(796px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 0 0 28px;
+}
+
+/* Bottom dock holds the clarification card and (when selected) the composer. */
+.chat-dock {
+  justify-self: center;
+  width: min(796px, calc(100% - 64px));
+  min-width: 0;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.chat-dock .chat-composer-shell {
+  width: 100%;
+  margin: 0;
+}
+
+/* Clarification card */
+.clarify-card {
+  width: 100%;
+  background: #fff;
+  border: 1px solid #e6e8e8;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(15, 20, 24, 0.08);
+  padding: 18px 22px 8px;
+  animation: clarify-in 0.18s ease;
+}
+
+/* When the composer is below, the card floats just above it. When it isn't, the
+   card sits in the composer's place at the bottom. */
+.clarify-card.above-composer {
+  margin-bottom: 12px;
+}
+
+.clarify-card.as-composer {
+  margin-bottom: 28px;
+}
+
+@keyframes clarify-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.clarify-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 6px;
+}
+
+.clarify-question {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-size: 20px;
+  font-weight: 500;
+  color: #1c2024;
+  line-height: 1.3;
+}
+
+.clarify-head-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.clarify-pager {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: #9aa1a5;
+  font-variant-numeric: tabular-nums;
+}
+
+.clarify-pager .plain-icon-button .ui-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.clarify-pager .plain-icon-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.clarify-close .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.clarify-options {
+  display: flex;
+  flex-direction: column;
+}
+
+.clarify-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 12px;
+  border: none;
+  border-top: 1px solid #eef0f0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px;
+  color: #23282c;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.clarify-option:first-child {
+  border-top: none;
+}
+
+.clarify-option:hover {
+  background: #f5f6f6;
+}
+
+.clarify-option-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: #f0f1f1;
+  color: #8b9296;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.clarify-option:hover .clarify-option-num {
+  color: #4a5054;
+}
+
+.clarify-option-num .ui-icon {
+  width: 15px;
+  height: 15px;
+}
+
+.clarify-option-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.clarify-option-arrow {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: #9aa1a5;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.clarify-option:hover .clarify-option-arrow {
+  opacity: 1;
+}
+
+.clarify-option-arrow .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Freeform "something else" row */
+.clarify-freeform {
+  cursor: default;
+}
+
+.clarify-freeform:hover {
+  background: transparent;
+}
+
+.clarify-freeform-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px;
+  color: #23282c;
+  outline: none;
+}
+
+.clarify-freeform-input::placeholder {
+  color: #aab0b3;
+}
+
+.clarify-skip {
+  flex: 0 0 auto;
+  padding: 8px 18px;
+  border: 1px solid #d8dbdb;
+  border-radius: 10px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  color: #33373a;
+  cursor: pointer;
+}
+
+.clarify-skip:hover {
+  background: #f5f6f6;
+}
+
+.icon-button,
+.plain-icon-button,
+.mode-button,
+.reasoning-button,
+.workspace-button,
+.send-button,
+.close-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: #8e9497;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.reasoning-button .ui-icon,
+.mode-button .ui-icon:last-child,
+.workspace-button .ui-icon:last-child {
+  width: 16px;
+  height: 16px;
+}
+
+.icon-button {
+  width: 30px;
+  height: 30px;
+}
+
+.icon-button:hover,
+.plain-icon-button:hover,
+.close-button:hover {
+  color: #4b5053;
+}
+
+/* Toolbar toggle reads as pressed while the right bar is open. */
+.icon-button.active {
+  color: #1c2024;
+  background: #e9edee;
+  border-radius: 9px;
+}
+
+/* The pinned sidebar/right-bar toggles signal hover/active with icon color alone —
+   drop the background box (overrides the shared hover/active rules above). */
+.sidebar-toggle:hover {
+  background: transparent;
+}
+
+.right-bar-toggle:hover {
+  background: transparent;
+}
+
+.home-panel {
+  width: min(796px, calc(100% - 64px));
+}
+
+.composer-presence {
+  transform-origin: center bottom;
+  will-change: opacity, transform;
+}
+
+.composer-presence-enter {
+  animation: composer-presence-enter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.composer-presence-exit {
+  pointer-events: none;
+  animation: composer-presence-exit 200ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+@keyframes composer-presence-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.992);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes composer-presence-exit {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.992);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .composer-presence-enter,
+  .composer-presence-exit {
+    animation-duration: 1ms;
+  }
+}
+
+.composer {
+  position: relative;
+  z-index: 2;
+  overflow: visible;
+  border: 1px solid var(--composer-border);
+  border-radius: 20px;
+  background: var(--composer-bg);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.05),
+    0 16px 40px rgba(34, 38, 40, 0.08);
+  transition: box-shadow 260ms ease, border-color 260ms ease;
+}
+
+/* Recording (voice input): the drop shadow fades out and an inward green glow fades in. */
+.composer.recording {
+  border-color: rgba(var(--accent-rgb), 0.55);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(var(--accent-rgb), 0.65),
+    inset 0 0 26px rgba(var(--accent-rgb), 0.32);
+}
+
+.plain-icon-button.recording {
+  color: var(--accent);
+}
+
+.plain-icon-button.recording .ui-icon {
+  animation: mic-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes mic-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.composer.drag-over {
+  border-color: #5b9dff;
+  box-shadow:
+    0 0 0 3px rgba(91, 157, 255, 0.16),
+    0 16px 40px rgba(34, 38, 40, 0.08);
+}
+
+.composer textarea {
+  display: block;
+  width: 100%;
+  /* Auto-grow with the number of typed lines (and shrink back), from the resting
+     two-line height up to ~3 extra lines, after which it scrolls. */
+  field-sizing: content;
+  min-height: 84px;
+  max-height: 162px;
+  overflow-y: auto;
+  resize: none;
+  border: 0;
+  border-radius: 20px 20px 0 0;
+  padding: 20px 22px 6px;
+  background: transparent;
+  color: var(--composer-text);
+  outline: none;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.composer textarea::placeholder {
+  color: #c5c8ca;
+}
+
+.composer-input-shell {
+  position: relative;
+}
+
+.composer-highlight-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 20px 20px 0 0;
+  padding: 20px 22px 6px;
+  color: var(--composer-text);
+  font-size: 18px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  pointer-events: none;
+  user-select: none;
+}
+
+.composer.has-skill-highlight textarea {
+  position: relative;
+  z-index: 2;
+  color: transparent;
+  caret-color: var(--composer-text);
+}
+
+.composer.has-skill-highlight textarea::selection {
+  color: transparent;
+  background: rgba(91, 157, 255, 0.22);
+}
+
+.composer-skill-call-highlight {
+  color: #2563eb;
+  font-weight: 550;
+}
+
+.composer-slash-ghost {
+  position: absolute;
+  top: 20px;
+  left: calc(22px + 0.62em);
+  z-index: 1;
+  color: rgba(72, 164, 120, 0.48);
+  font-size: 18px;
+  line-height: 1.45;
+  pointer-events: none;
+  user-select: none;
+}
+
+.attachment-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  /* Sits above the input text — breathing room on top, snug to the textarea below. */
+  padding: 14px 16px 2px;
+}
+
+.attachment-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  min-height: 32px;
+  border: 1px solid var(--file-chip-border);
+  border-radius: 8px;
+  padding: 0 7px 0 9px;
+  background: var(--file-chip-bg);
+  color: var(--file-chip-text);
+  font-size: 13px;
+}
+
+.attachment-chip .ui-icon {
+  width: 17px;
+  height: 17px;
+  color: #8b9296;
+}
+
+.attachment-chip span {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attachment-chip small {
+  color: #9aa0a3;
+  font-size: 12px;
+}
+
+.attachment-chip button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: transparent;
+  color: #8d9497;
+  cursor: pointer;
+}
+
+.attachment-chip button:hover {
+  background: var(--menu-hover);
+  color: var(--menu-text);
+}
+
+.attachment-chip button .ui-icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* Image attachments render as a square thumbnail instead of a file chip. A remove
+   button (same action as the chip's) overlays the corner on hover. */
+.attachment-thumb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 92px;
+  height: 92px;
+  border-radius: 12px;
+  border: 1px solid var(--file-chip-border);
+  background: var(--gallery-thumb-bg);
+}
+
+.attachment-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 11px;
+  display: block;
+}
+
+.attachment-thumb-ph {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 11px;
+  background: linear-gradient(100deg, var(--gallery-thumb-bg) 30%, var(--gallery-shimmer-hi) 50%, var(--gallery-thumb-bg) 70%);
+  background-size: 200% 100%;
+  animation: gallery-shimmer 1.4s ease infinite;
+}
+
+.attachment-thumb-remove {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background: var(--send-button-bg);
+  color: var(--send-button-text);
+  cursor: pointer;
+  opacity: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: opacity 120ms ease;
+}
+
+.attachment-thumb:hover .attachment-thumb-remove,
+.attachment-thumb-remove:focus-visible {
+  opacity: 1;
+}
+
+.attachment-thumb-remove .ui-icon {
+  width: 12px;
+  height: 12px;
+}
+
+.drop-overlay {
+  position: absolute;
+  inset: 8px;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  border: 1px dashed #5b9dff;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.84);
+  color: #4f8fe7;
+  font-size: 17px;
+  font-weight: 550;
+  pointer-events: none;
+}
+
+.composer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 16px;
+  min-height: 54px;
+  padding: 0 12px 10px 16px;
+}
+
+.composer-left,
+.composer-right {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.composer-left {
+  flex: 1 1 0;
+  gap: 14px;
+  overflow: hidden;
+}
+
+.composer-right {
+  flex: 0 0 auto;
+  gap: 12px;
+}
+
+.plain-icon-button {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+
+.file-input {
+  display: none;
+}
+
+.mode-button {
+  gap: 7px;
+  flex: 0 0 auto;
+  height: 34px;
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 450;
+  white-space: nowrap;
+}
+
+.mode-button .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.mode-button span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mode-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mode-button .mode-current {
+  font-weight: 600;
+}
+
+/* The other mode fades in + slides right beside the current one when expanded. */
+.mode-alt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  animation: mode-alt-in 170ms ease;
+}
+
+@keyframes mode-alt-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.mode-sep {
+  width: 1px;
+  height: 15px;
+  background: #c9d4e6;
+}
+
+.mode-alt-option {
+  background: transparent;
+  color: rgba(var(--accent-rgb), 0.6);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 140ms ease;
+}
+
+.mode-alt-option:hover {
+  color: var(--accent);
+}
+
+.legacy-mode-menu-unused {
+  display: none;
+  box-shadow:
+    0 8px 24px rgba(31, 34, 36, 0.12),
+    0 1px 2px rgba(31, 34, 36, 0.08);
+}
+
+.mode-menu-item {
+  min-height: 34px;
+  border-radius: 8px;
+  padding: 0 10px;
+  background: transparent;
+  color: #3a3f42;
+  cursor: pointer;
+  font-size: 15px;
+  text-align: left;
+}
+
+.mode-menu-item:hover,
+.mode-menu-item.active {
+  background: #eef2f6;
+}
+
+.reasoning-button {
+  gap: 7px;
+  flex: 0 0 auto;
+  height: 34px;
+  color: #8e9497;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.reasoning-button span:first-child {
+  color: var(--menu-text);
+  font-weight: 500;
+}
+
+.reasoning-control {
+  position: relative;
+  display: inline-flex;
+}
+
+/* Model picker drops UP out of the composer bar (composer sits at the bottom). */
+.model-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  min-width: 248px;
+  padding: 6px;
+  border: 1px solid var(--menu-border);
+  border-radius: 12px;
+  background: var(--menu-bg);
+  box-shadow: 0 18px 50px rgba(15, 20, 24, 0.18);
+}
+
+/* MAX Mode row: a switch pinned at the top, divided from the model sections. */
+.model-menu-max {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  margin-bottom: 4px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--menu-text);
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: normal;
+  text-align: left;
+}
+
+.model-menu-max:hover {
+  background: var(--menu-hover);
+}
+
+.model-toggle {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  width: 36px;
+  height: 22px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--menu-toggle-off);
+  /* Keep the pill + knob perfectly round (override global corner smoothing). */
+  corner-shape: round;
+  transition: background 160ms ease;
+}
+
+.model-toggle.on {
+  background: var(--menu-toggle-on);
+}
+
+.model-toggle-knob {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 160ms ease;
+}
+
+.model-toggle.on .model-toggle-knob {
+  /* inner track width (36 − 2×3) − knob (16) = 14 */
+  transform: translateX(14px);
+}
+
+.model-menu-section + .model-menu-section {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--menu-divider);
+}
+
+/* Divider between the MAX row and the first section. */
+.model-menu-max + .model-menu-section {
+  padding-top: 6px;
+  border-top: 1px solid var(--menu-divider);
+}
+
+/* Category header: a full-width accordion toggle. The label text keeps the muted
+   look; the chevron flips when its section is expanded. */
+.model-menu-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  margin: 0;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--menu-text);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: normal;
+  letter-spacing: 0;
+  text-align: left;
+}
+
+.model-menu-label > span {
+  opacity: 0.4;
+}
+
+.model-menu-label:hover {
+  background: var(--menu-hover);
+}
+
+.model-menu-label:hover > span {
+  opacity: 0.6;
+}
+
+.model-menu-label .ui-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--menu-text);
+  opacity: 0.4;
+  transition: transform 160ms ease;
+}
+
+.model-menu-section.expanded .model-menu-label .ui-icon {
+  transform: rotate(180deg);
+}
+
+/* Accordion body: animate height via grid-template-rows 0fr↔1fr (no fixed height
+   needed) plus a fade. The inner wrapper clips its content while collapsing. */
+.model-menu-section-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 200ms ease, opacity 160ms ease;
+}
+
+.model-menu-section.expanded .model-menu-section-body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.model-menu-section-body-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .model-menu-section-body {
+    transition: none;
+  }
+}
+
+.model-menu-empty {
+  margin: 2px 10px 6px;
+  font-size: 18px;
+  color: var(--menu-empty);
+}
+
+.model-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--menu-text);
+  cursor: pointer;
+  font-size: 18px;
+  text-align: left;
+}
+
+.model-menu-item:hover,
+.model-menu-item.active {
+  background: var(--menu-hover);
+}
+
+.model-menu-name {
+  font-weight: normal;
+}
+
+.model-menu-item .ui-icon {
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  color: var(--menu-text);
+}
+
+.send-button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--send-button-bg);
+  color: var(--send-button-text);
+  /* Ease the deactivated <-> activated change (opacity flips with :disabled). */
+  transition: opacity 200ms ease-in;
+}
+
+.send-button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.workspace-bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 68px;
+  margin-top: -16px;
+  padding: 17px 18px 0;
+  border-radius: 0 0 20px 20px;
+  background: var(--workspace-bar-bg);
+  color: #92979a;
+}
+
+.workspace-button {
+  gap: 26px;
+  min-width: 0;
+  height: 34px;
+  color: #8f9497;
+  font-size: 16px;
+}
+
+.workspace-control {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  gap: 3px;
+}
+
+.workspace-control.selected {
+  max-width: min(360px, 100%);
+}
+
+.workspace-button-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.workspace-button-label > span {
+  min-width: 0;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-button:hover {
+  color: #575d61;
+}
+
+.workspace-remove-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: transparent;
+  color: #8f9497;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.workspace-remove-button:hover {
+  background: #e8e9e9;
+  color: #4f5558;
+}
+
+.workspace-remove-button .ui-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.workspace-picker {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 16px;
+  z-index: 30;
+  width: min(380px, calc(100vw - 64px));
+  border: 1px solid var(--workspace-picker-border);
+  border-radius: 16px;
+  padding: 12px;
+  background: var(--workspace-picker-bg);
+  box-shadow:
+    0 18px 48px rgba(31, 34, 36, 0.16),
+    0 1px 2px rgba(31, 34, 36, 0.08);
+}
+
+.workspace-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 10px;
+  color: var(--workspace-picker-muted);
+}
+
+.workspace-search .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.workspace-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--workspace-picker-text);
+  outline: none;
+  font-size: 17px;
+}
+
+.workspace-search input::placeholder {
+  color: var(--workspace-picker-placeholder);
+}
+
+.workspace-picker-list,
+.workspace-picker-actions {
+  display: grid;
+  gap: 2px;
+}
+
+.workspace-picker-list {
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 6px 0 10px;
+}
+
+.workspace-picker-actions {
+  border-top: 1px solid var(--workspace-picker-divider);
+  padding-top: 10px;
+}
+
+.workspace-picker-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  min-width: 0;
+  border-radius: 10px;
+  padding: 0 10px;
+  background: transparent;
+  color: var(--workspace-picker-text);
+  cursor: pointer;
+  font-size: 17px;
+  letter-spacing: 0;
+  text-align: left;
+}
+
+.workspace-picker-item:hover,
+.workspace-picker-item.active {
+  background: var(--workspace-picker-hover-bg);
+}
+
+.workspace-picker-item span {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-picker-item .ui-icon {
+  width: 21px;
+  height: 21px;
+  color: var(--workspace-picker-icon);
+}
+
+.workspace-picker-item .ui-icon:last-child {
+  flex: 0 0 auto;
+  color: var(--workspace-picker-check);
+}
+
+.skill-slash-picker.model-menu {
+  right: auto;
+  bottom: calc(100% + 8px);
+  left: 16px;
+  z-index: 35;
+  min-width: 248px;
+  width: min(320px, calc(100vw - 64px));
+}
+
+.skill-slash-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.skill-slash-item {
+  justify-content: flex-start;
+}
+
+.skill-slash-item .model-menu-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skill-slash-empty {
+  margin: 2px 10px 6px;
+  color: var(--menu-empty);
+  font-size: 18px;
+}
+
+.composer-status,
+.composer-error {
+  margin: 12px 22px 0;
+  font-size: 13px;
+}
+
+.composer-status {
+  color: #777d80;
+}
+
+.composer-error {
+  color: #a63732;
+}
+
+.run-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  min-height: 38px;
+  margin-top: 18px;
+  border: 1px solid var(--pill-border);
+  border-radius: 999px;
+  padding: 0 14px;
+  background: var(--pill-bg);
+  color: var(--run-pill-text);
+  cursor: pointer;
+  font-size: 15px;
+  letter-spacing: 0;
+  box-shadow: 0 1px 2px rgba(30, 34, 36, 0.04);
+}
+
+.run-pill:hover {
+  border-color: var(--run-pill-hover-border);
+  background: var(--run-pill-hover-bg);
+  color: var(--run-pill-hover-text);
+}
+
+.run-pill .ui-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.run-canvas {
+  margin-top: 18px;
+  overflow: hidden;
+  border: 1px solid #dee2e2;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.run-canvas-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 24px 14px;
+}
+
+/* Gallery header is tighter than the shared (orchestration-canvas) one. */
+.image-gallery-modal .run-canvas-header {
+  padding: 18px 18px 14px;
+}
+
+.context-meter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.context-meter-bar {
+  width: 84px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.context-meter-fill {
+  display: block;
+  height: 100%;
+  background: #5b8def;
+  transition: width 0.3s ease;
+}
+
+.context-meter-fill.high {
+  background: #e0803c;
+}
+
+.run-block {
+  display: block;
+}
+
+/* ── Reasoning / chapter-tree panel (sits above the pill) ─────────────────── */
+.reasoning-panel {
+  margin: 0 0 6px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #6b7176;
+}
+
+/* Once collapsed (the answer has started streaming, or the turn finished), add a
+   line's worth of space below the Reasoning toggle so it reads as separated from the
+   chat output that follows. */
+.reasoning-panel:not(.open) {
+  margin-bottom: 0.5em;
+}
+
+.reasoning-head,
+.reasoning-chapter-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: #6b7176;
+  -webkit-app-region: no-drag;
+}
+
+.reasoning-title {
+  font-weight: 500;
+  color: #6b7176;
+}
+
+/* Indentation is applied per-line as an inline paddingLeft = depth × one unit (one
+   caret-width), so every row/line sits at an absolute depth. Containers add NO margin
+   of their own — that's what keeps the tree from drifting. */
+.reasoning-status {
+  margin: 2px 0;
+  color: #9aa1a5;
+}
+
+.reasoning-body {
+  margin-top: 2px;
+}
+
+.reasoning-orchestrated,
+.reasoning-chapter-body {
+  margin-left: 0;
+}
+
+.reasoning-orch-label {
+  color: #9aa1a5;
+  padding: 2px 0;
+}
+
+.reasoning-chapter-title {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.reasoning-chapter-brief {
+  color: #9aa1a5;
+}
+
+/* Active chapter on the running path reads green; pending/done stay muted. */
+.reasoning-chapter.running > .reasoning-chapter-head .reasoning-chapter-title {
+  color: var(--accent);
+}
+
+.reasoning-chapter.pending > .reasoning-chapter-head,
+.reasoning-chapter.pending > .reasoning-chapter-head .reasoning-chapter-title {
+  color: #aab0b3;
+}
+
+.reasoning-chapter.failed > .reasoning-chapter-head .reasoning-chapter-title {
+  color: #b3541f;
+}
+
+.reasoning-awaiting {
+  color: #aab0b3;
+  padding: 2px 0;
+}
+
+/* Pending chapter rows aren't expandable — their body is just "Awaiting…". */
+.reasoning-chapter-head:disabled {
+  cursor: default;
+}
+
+/* Streamed reasoning summary text — smaller + muted, distinct from chat prose. */
+.reasoning-text.md-render {
+  font-size: 16px;
+  line-height: 1.55;
+  color: #6b7176;
+  margin: 2px 0 6px;
+}
+
+.reasoning-text.md-render p {
+  margin: 0 0 6px;
+}
+
+/* Reasoning summaries embed bold section titles; keep them compact + aligned with
+   the body text (no oversized headings, no left offset). */
+.reasoning-text.md-render :is(h1, h2, h3, h4, h5, h6) {
+  margin: 8px 0 2px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #595f63;
+}
+
+.reasoning-text.md-render > :first-child {
+  margin-top: 0;
+}
+
+.run-pill-summary {
+  white-space: nowrap;
+}
+
+.run-pill-flag {
+  color: #b3541f;
+}
+
+/* "stopped" reads as neutral, not an error. */
+.run-pill-flag.stopped {
+  color: #8b9296;
+}
+
+.run-pill-chevron {
+  display: inline-flex;
+  transition: transform 0.18s ease;
+}
+
+.run-pill-chevron.open {
+  transform: rotate(180deg);
+}
+
+/* Inline canvas: text-arranged, low-graphic summary that drops beneath the pill. */
+.run-inline {
+  margin-top: 10px;
+  border: 1px solid var(--canvas-border);
+  border-radius: 12px;
+  background: var(--canvas-bg);
+  overflow: hidden;
+}
+
+.run-inline-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--canvas-header-border);
+}
+
+.run-inline-title {
+  font-size: 16px;
+  font-weight: 620;
+  color: #4a5054;
+}
+
+/* Always pin the disabled expand button to the top-right without crowding the title. */
+.run-inline-header .plain-icon-button {
+  margin-left: auto;
+}
+
+.run-inline-header .plain-icon-button .ui-icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* Expand-to-popup is deactivated for now: dimmed and non-interactive. */
+.run-inline-header .plain-icon-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+
+.run-inline-body {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 6px 9px;
+}
+
+.run-inline-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Recursive canvas tree (Administrator / Chapter / delegate / Kanban / leaf) ── */
+.run-admin,
+.run-tree-node,
+.run-tree-leaf,
+.run-inspect {
+  display: flex;
+  flex-direction: column;
+}
+
+.run-admin-label {
+  padding: 6px 9px 2px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9aa1a5;
+}
+
+.run-tree-head,
+.run-inspect-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 5px 9px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #2c3033;
+}
+
+.run-tree-head:hover,
+.run-inspect-head:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.run-tree-head:disabled {
+  cursor: default;
+  color: #aab0b3;
+}
+
+.run-tree-title {
+  font-size: 15px;
+  font-weight: 560;
+  white-space: nowrap;
+}
+
+.run-tree-kind {
+  flex: 0 0 auto;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #8a9093;
+  border: 1px solid #e6e9e9;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+.run-tree-node.chapter > .run-tree-head .run-tree-kind {
+  color: #3a63b0;
+  border-color: rgba(91, 141, 239, 0.3);
+  background: rgba(91, 141, 239, 0.08);
+}
+
+.run-tree-brief {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #8b9296;
+  font-size: 13px;
+}
+
+.run-tree-time {
+  margin-left: auto;
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: #9aa1a5;
+  font-variant-numeric: tabular-nums;
+}
+
+.run-tree-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.run-awaiting {
+  padding: 3px 9px 6px;
+  font-size: 13px;
+  font-style: italic;
+  color: #aab0b3;
+}
+
+.run-inspect-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #7e868a;
+}
+
+.run-inspect-head {
+  color: #7e868a;
+}
+
+/* A failed step surfaces its error under Output (reached via Inspect for containers),
+   so those labels read red to point at where the problem is. */
+.run-inspect-head.danger .run-inspect-title,
+.run-section-header.danger .run-section-title {
+  color: #c2413c;
+}
+
+.run-inspect-body,
+.run-tree-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 2px 0 8px;
+}
+
+.run-tree-other {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 9px;
+  font-size: 13px;
+  color: #9aa1a5;
+}
+
+.run-row-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.run-row-wrap.child {
+  position: relative;
+  padding-left: 21px;
+}
+
+/* Hierarchy cue: a small branch tick so children read as nested under the parent. */
+.run-row-wrap.child::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 14px;
+  width: 9px;
+  height: 1px;
+  background: #d3d7d7;
+}
+
+.run-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 9px;
+  font-size: 14px;
+  color: #2c3033;
+  border-radius: 8px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  cursor: default;
+}
+
+.run-row.expandable {
+  cursor: pointer;
+}
+
+.run-row.expandable:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.run-row.open {
+  background: rgba(0, 0, 0, 0.035);
+}
+
+.run-caret {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: #9aa1a5;
+  transition: transform 0.12s ease;
+}
+
+.run-caret .ui-icon {
+  width: 13px;
+  height: 13px;
+}
+
+.run-caret.open {
+  transform: rotate(90deg);
+}
+
+.run-caret-spacer {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 13px;
+  height: 13px;
+}
+
+/* Expanded node body: stacked, independently collapsible sections. */
+.run-row-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 2px 0 8px 27px;
+  padding-left: 12px;
+  border-left: 1px solid #e7e9e9;
+}
+
+.run-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.run-section-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 6px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #7e868a;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.run-section-header:hover {
+  background: rgba(0, 0, 0, 0.03);
+  color: #4a5054;
+}
+
+.run-section-title {
+  font-weight: 600;
+}
+
+.run-section-body {
+  padding: 2px 6px 4px 26px;
+}
+
+.run-pre {
+  margin: 0;
+  padding: 8px 10px;
+  background: #f6f7f7;
+  border: 1px solid #ececec;
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #33393d;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-height: 280px;
+  overflow: auto;
+}
+
+.run-toolcalls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.run-toolcall {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.run-toolcall-name {
+  font-size: 13px;
+  font-weight: 560;
+  color: #2c3033;
+  font-family: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+}
+
+.run-toolcall-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.run-toolcall-label {
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #aab0b3;
+}
+
+.run-empty-section {
+  margin: 0;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  font-style: italic;
+  color: #9aa1a5;
+}
+
+.run-row-label {
+  font-size: 16px;
+  font-weight: 470;
+}
+
+.run-row-kind {
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #aab0b3;
+}
+
+.run-row-sub {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #8b9296;
+  font-size: 13px;
+}
+
+.run-row-time {
+  margin-left: auto;
+  font-size: 12px;
+  color: #9aa1a5;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dark theme: keep the inline canvas separator subtle, but make the actual canvas
+   content readable. The base canvas colors were authored for light mode and otherwise
+   make active labels look disabled on #1E2125. */
+html[data-theme='dark'] .run-inline-title {
+  color: #d9dee3;
+}
+
+html[data-theme='dark'] .run-admin-label,
+html[data-theme='dark'] .run-inspect-title,
+html[data-theme='dark'] .run-section-header,
+html[data-theme='dark'] .run-row-kind,
+html[data-theme='dark'] .run-tree-kind {
+  color: #aeb6bd;
+}
+
+html[data-theme='dark'] .run-tree-head,
+html[data-theme='dark'] .run-inspect-head,
+html[data-theme='dark'] .run-row {
+  color: #c9d0d6;
+}
+
+html[data-theme='dark'] .run-tree-title,
+html[data-theme='dark'] .run-row-label,
+html[data-theme='dark'] .run-toolcall-name {
+  color: #d7dde2;
+}
+
+html[data-theme='dark'] .run-tree-brief,
+html[data-theme='dark'] .run-row-sub {
+  color: #aeb6bd;
+}
+
+html[data-theme='dark'] .run-tree-time,
+html[data-theme='dark'] .run-row-time,
+html[data-theme='dark'] .run-awaiting,
+html[data-theme='dark'] .run-empty-section,
+html[data-theme='dark'] .run-toolcall-label,
+html[data-theme='dark'] .run-caret {
+  color: #98a2aa;
+}
+
+html[data-theme='dark'] .run-tree-head:disabled {
+  color: #aeb6bd;
+}
+
+html[data-theme='dark'] .run-tree-kind {
+  border-color: rgba(174, 182, 189, 0.46);
+}
+
+html[data-theme='dark'] .run-tree-node.chapter > .run-tree-head .run-tree-kind {
+  color: #8bb7ff;
+  border-color: rgba(139, 183, 255, 0.48);
+  background: rgba(91, 141, 239, 0.16);
+}
+
+html[data-theme='dark'] .run-tree-head:hover,
+html[data-theme='dark'] .run-inspect-head:hover,
+html[data-theme='dark'] .run-row.expandable:hover,
+html[data-theme='dark'] .run-section-header:hover {
+  background: rgba(255, 255, 255, 0.055);
+}
+
+html[data-theme='dark'] .run-row.open {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+html[data-theme='dark'] .run-row-wrap.child::before {
+  background: rgba(174, 182, 189, 0.42);
+}
+
+html[data-theme='dark'] .run-row-detail {
+  border-left-color: rgba(174, 182, 189, 0.22);
+}
+
+html[data-theme='dark'] .run-pre {
+  color: #d4dae0;
+  background: #181b1f;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Popup: the full node-graph pipeline, opened from the inline canvas. */
+.run-graph-popup {
+  width: min(1080px, calc(100vw - 80px));
+  max-height: calc(100vh - 120px);
+  overflow: auto;
+  border-radius: 16px;
+  background: var(--canvas-bg);
+  box-shadow: 0 24px 60px rgba(20, 24, 26, 0.22);
+}
+
+/* Parallel batch: branches stacked vertically inside one column with a badge. */
+.run-parallel {
+  gap: 10px;
+}
+
+.run-parallel-badge {
+  align-self: flex-start;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(91, 141, 239, 0.14);
+  color: #3a63b0;
+}
+
+.run-parallel-branches {
+  display: grid;
+  gap: 14px;
+}
+
+.run-parallel-branch {
+  display: grid;
+  gap: 10px;
+}
+
+.context-meter small {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+.memory-modal {
+  max-width: 560px;
+}
+
+.memory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 50vh;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.memory-empty {
+  opacity: 0.6;
+  padding: 12px 0;
+}
+
+.memory-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.memory-item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.memory-item-body p {
+  margin: 0;
+}
+
+.memory-tag {
+  align-self: flex-start;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(91, 141, 239, 0.16);
+  color: #3a63b0;
+}
+
+.memory-tag.user {
+  background: rgba(224, 128, 60, 0.16);
+  color: #b35e1f;
+}
+
+.run-canvas-header p {
+  margin: 0 0 8px;
+  color: #969b9d;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+}
+
+/* Gallery modal title: plain "Gallery" in Articulat CF medium (no tracked-caps look). */
+.run-canvas-header .gallery-title {
+  margin: 0;
+  color: #232629;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
+  opacity: 0.5;
+}
+
+.run-canvas-header strong {
+  display: block;
+  max-width: 720px;
+  overflow: hidden;
+  color: #232629;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.run-canvas-header .plain-icon-button {
+  color: #8c9295;
+}
+
+.run-canvas-header .plain-icon-button .ui-icon {
+  transform: rotate(180deg);
+}
+
+.run-lanes {
+  display: flex;
+  align-items: flex-start;
+  gap: 38px;
+  min-height: 170px;
+  overflow-x: auto;
+  padding: 0 24px 28px;
+}
+
+.run-empty {
+  display: grid;
+  min-height: 120px;
+  place-items: center;
+  color: #989ea1;
+  font-size: 15px;
+}
+
+.run-stage {
+  position: relative;
+  display: grid;
+  flex: 0 0 240px;
+  gap: 12px;
+}
+
+.run-stage + .run-stage::before {
+  position: absolute;
+  top: 28px;
+  left: -33px;
+  width: 27px;
+  height: 1px;
+  background: #d5d9d9;
+  content: "";
+}
+
+.run-stage + .run-stage::after {
+  position: absolute;
+  top: 24px;
+  left: -8px;
+  width: 8px;
+  height: 8px;
+  border-top: 1px solid #d5d9d9;
+  border-right: 1px solid #d5d9d9;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.run-node {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 66px;
+  border: 1px solid #e0e3e3;
+  border-radius: 12px;
+  padding: 12px;
+  background: #fff;
+  color: #222629;
+}
+
+.run-node.child {
+  min-height: 56px;
+  margin-left: 18px;
+  background: #fbfcfc;
+}
+
+.run-node.running {
+  border-color: #b8d7cd;
+  box-shadow: 0 0 0 3px rgba(20, 128, 94, 0.08);
+}
+
+.run-node.failed {
+  border-color: #efaaaa;
+  background: #fff8f8;
+}
+
+.run-node-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.run-node-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.run-node-title span {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.run-node-title small {
+  flex: 0 0 auto;
+  border-radius: 5px;
+  padding: 2px 6px;
+  background: #f1f3f3;
+  color: #8a9093;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.run-node p {
+  margin: 5px 0 0;
+  overflow: hidden;
+  color: #8b9093;
+  font-size: 14px;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.run-node .run-node-detail {
+  color: #a63732;
+}
+
+.run-node time {
+  flex: 0 0 auto;
+  color: #969b9d;
+  font-size: 13px;
+}
+
+.run-children {
+  position: relative;
+  display: grid;
+  gap: 10px;
+}
+
+.run-children::before {
+  position: absolute;
+  top: -8px;
+  bottom: 28px;
+  left: 7px;
+  width: 1px;
+  background: #dfe3e3;
+  content: "";
+}
+
+.run-status-dot {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #9ba1a4;
+}
+
+.run-status-dot.running {
+  background: #147f5e;
+  animation: run-pulse 1.2s ease-in-out infinite;
+}
+
+.run-status-dot.completed {
+  background: #6ca190;
+}
+
+.run-status-dot.failed {
+  background: #c2413c;
+}
+
+/* User-aborted node: neutral gray, not the red failure color. */
+.run-status-dot.stopped {
+  background: #9aa1a5;
+}
+
+@keyframes run-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  /* Definite tracks (not implicit `auto`) so a centered modal's percentage
+     max-height resolves — otherwise it can't cap and never becomes scrollable. */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  background: rgba(28, 31, 32, 0.34);
+}
+
+/* Gallery popup is scoped to its own session pane: absolutely positioned inside
+   the pane (which is the containing block + stacking context via container-type),
+   so it dims and centers over that pane only — not the whole screen. The high
+   z-index from the base rule keeps it above the pane's floating chip (z-index 20). */
+.modal-backdrop.in-pane {
+  position: absolute;
+}
+
+.settings-modal {
+  width: min(480px, calc(100vw - 48px));
+  border: 1px solid #d8dcdc;
+  border-radius: 10px;
+  padding: 22px;
+  background: #fff;
+  box-shadow: 0 22px 70px rgba(21, 24, 25, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.modal-header h2 {
+  margin: 0;
+  color: #1f2326;
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.modal-header p {
+  margin: 4px 0 0;
+  color: #73777a;
+  font-size: 14px;
+}
+
+.close-button {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+.close-button .ui-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.settings-form {
+  display: grid;
+  gap: 10px;
+}
+
+.settings-form label {
+  color: #373c3f;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.settings-form input {
+  width: 100%;
+  height: 42px;
+  border: 1px solid #cfd4d4;
+  border-radius: 8px;
+  padding: 0 12px;
+  color: #222629;
+  outline: none;
+}
+
+.settings-form input:focus {
+  border-color: #5297e8;
+  box-shadow: 0 0 0 3px rgba(82, 151, 232, 0.16);
+}
+
+.settings-status,
+.settings-message,
+.settings-error {
+  min-height: 20px;
+  font-size: 13px;
+}
+
+.settings-status {
+  color: #777c80;
+}
+
+.settings-message {
+  color: #156d48;
+}
+
+.settings-error {
+  color: #a8332e;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.primary-button,
+.secondary-button {
+  min-height: 36px;
+  border-radius: 8px;
+  padding: 0 14px;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.primary-button {
+  background: #2788f7;
+  color: #fff;
+}
+
+.secondary-button {
+  background: #eef1f1;
+  color: #33373a;
+}
+
+@media (max-width: 760px) {
+  .sidebar-chrome,
+  .collapsed-chrome {
+    gap: 6px;
+  }
+
+  .host-electron .sidebar-chrome,
+  .host-electron .collapsed-chrome {
+    padding-left: 126px;
+  }
+
+  .main-page {
+    grid-column: 2;
+  }
+}
+
+@container session-pane (max-width: 560px) {
+  .session-pane-body {
+    place-items: center;
+  }
+
+  .session-chip-title {
+    font-size: 15px;
+  }
+
+  .composer-row {
+    gap: 8px;
+    padding-right: 8px;
+    padding-left: 10px;
+  }
+
+  .composer-left,
+  .composer-right {
+    gap: 8px;
+  }
+
+  .workspace-bar {
+    gap: 8px 14px;
+    min-height: 72px;
+    padding: 20px 16px 8px;
+  }
+}
+
+/* ── Configure ("Soul.md") screen ─────────────────────────────────────────── */
+/* Fills the main pane's content row; centers the soul orb / editor. */
+.configure-view {
+  display: flex;
+  flex: 1;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  min-height: 0;
+  min-width: 0;
+  padding: 40px;
+  overflow: auto;
+}
+
+/* The orb and the editor are the SAME element: clicking grows its size and shrinks
+   its radius, so the circle "opens up" into the editor card. */
+.soul-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 238px;
+  height: 238px;
+  border-radius: 50%;
+  background: var(--soul-card-bg);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.1), 0 5px 26px 2px rgba(var(--accent-rgb), 0.24);
+  transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    height 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    border-radius 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.32s ease,
+    transform 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.32s ease;
+}
+
+.soul-card.expanded {
+  width: min(640px, 100%);
+  height: min(760px, calc(100vh - 96px));
+  border-radius: 22px;
+}
+
+/* Collapsed: a centered button filling the orb. */
+.soul-orb {
+  flex: 1;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.soul-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--soul-title-text);
+}
+
+/* Expanded editor: a top title section (parsed from the file) separated by a divider
+   from the editable body below. */
+.soul-card-header {
+  flex: 0 0 auto;
+  padding: 18px 28px 6px;
+  border-bottom: 1px solid var(--soul-header-border);
+}
+
+.soul-card.expanded .soul-title {
+  font-size: 22px;
+}
+
+.skills-card-header {
+  flex: 0 0 auto;
+}
+
+.skills-card.expanded .soul-title {
+  font-size: 22px;
+}
+
+/* Close sits in the top-right corner, above the title line (as in the reference). */
+.soul-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  color: var(--soul-close-text);
+}
+
+.soul-close:hover {
+  color: var(--soul-close-hover-text);
+}
+
+/* Stable body container: swaps between the rendered view and the editable textarea
+   without re-triggering the expand fade. */
+.soul-body-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Rendered (markdown) view — click anywhere to edit. */
+.soul-render {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px 28px 26px;
+  color: var(--soul-body-text);
+  font-size: 16px;
+  cursor: text;
+  outline: none;
+}
+
+/* Editable, scrollable text area — no ruled lines; matches the app's text style. */
+.soul-editor {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  resize: none;
+  border: 0;
+  outline: none;
+  background: transparent;
+  padding: 18px 28px 26px;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--soul-body-text);
+  caret-color: var(--soul-title-text);
+  overflow-y: auto;
+}
+
+/* Save button pinned to the bottom of the card. */
+.soul-footer {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  padding: 14px 28px 28px;
+}
+
+.soul-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 152px;
+  height: 52px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--soul-save-bg);
+  color: var(--soul-save-text);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.soul-save:hover:not(:disabled) {
+  background: var(--soul-save-hover-bg);
+}
+
+.soul-save:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.soul-save:disabled {
+  background: #cfd4d4;
+  color: #fff;
+  cursor: default;
+}
+
+/* Saved confirmation: green pill with a check, non-interactive. */
+.soul-save.saved {
+  background: var(--soul-save-saved-bg);
+  color: var(--soul-save-saved-text);
+  cursor: default;
+}
+
+.soul-save .ui-icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* Editor content fades in as the box finishes growing. */
+.soul-card.expanded .soul-card-header,
+.soul-card.expanded .soul-body-wrap,
+.soul-card.expanded .soul-footer {
+  animation: soul-fade-in 0.3s ease 0.15s both;
+}
+
+@keyframes soul-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── Settings: popup menu off the sidebar button ──────────────────────────── */
+.settings-anchor {
+  position: relative;
+}
+
+.settings-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+}
+
+.settings-menu {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 8px;
+  right: 8px;
+  z-index: 901;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #e2e6e6;
+  border-radius: 14px;
+  box-shadow: 0 16px 44px rgba(20, 24, 26, 0.22);
+}
+
+.settings-menu-account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  color: #8b9296;
+}
+
+.settings-menu-account .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.settings-menu-email {
+  flex: 1;
+  overflow: hidden;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Invisible admin button at the row's right edge — no visual, just a hit target. */
+.settings-admin-btn {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 30px;
+  margin-left: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.settings-admin-btn:focus {
+  outline: none;
+}
+
+.settings-menu-divider {
+  height: 1px;
+  margin: 4px 6px;
+  background: #eef0f0;
+}
+
+.settings-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px;
+  color: #232629;
+  text-align: left;
+  cursor: pointer;
+}
+
+.settings-menu-item:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.settings-menu-item .ui-icon {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  color: #4b5053;
+}
+
+.settings-menu-shortcut {
+  margin-left: auto;
+  font-size: 13px;
+  color: #aab0b3;
+}
+
+/* ── Settings: tabbed modal (Account / Interface) ─────────────────────────── */
+/* Exactly square popup; the cards scroll inside it. */
+.settings-modal-v2 {
+  --sq: min(620px, calc(100vw - 48px), calc(100vh - 56px));
+  display: flex;
+  flex-direction: column;
+  width: var(--sq);
+  height: var(--sq);
+  overflow: hidden;
+  background: #fff;
+  border-radius: 26px;
+  box-shadow: 0 30px 80px rgba(21, 24, 25, 0.24);
+}
+
+.settings-tabs-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 30px 18px;
+}
+
+.settings-tabs {
+  display: flex;
+  gap: 36px;
+}
+
+.settings-tab {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #b3b8bb;
+  cursor: pointer;
+}
+
+.settings-tab.active {
+  color: #1a1c1f;
+}
+
+.settings-tabs-header .close-button .ui-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.settings-scroll {
+  position: relative;
+  flex: 1;
+  display: flex;
+  margin: 0;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 20px 40px;
+}
+
+/* Each section is a bordered white card with hairline row dividers. */
+.iface-group {
+  margin: 0 0 14px;
+  background: #fff;
+  border: 1px solid #ededed;
+  border-radius: 18px;
+  overflow: hidden;
+  /* The settings scrollport is a flex column; overflow:hidden zeroes a flex item's
+     min-height, so without this the theme card collapses to nothing. */
+  flex-shrink: 0;
+}
+
+.iface-group-title {
+  margin: 0;
+  padding: 16px 22px 14px;
+  border-bottom: 1px solid #f1f2f2;
+  font-size: 17px;
+  font-weight: 500;
+  color: #9aa1a5;
+}
+
+/* Provider header that hosts an inline action (e.g. OpenAI's Sign in / Disconnect):
+   title on the left, button pinned right. */
+.provider-group-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.oauth-button {
+  flex-shrink: 0;
+  min-height: 34px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: #111315;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: opacity 120ms ease, background 120ms ease;
+}
+
+.oauth-button:hover {
+  opacity: 0.88;
+}
+
+.oauth-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.oauth-button.disconnect {
+  background: #b1b5b8;
+  color: #fff;
+}
+
+.iface-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 12px 22px;
+}
+
+.iface-row + .iface-row {
+  border-top: 1px solid #f1f2f2;
+}
+
+.iface-row-label {
+  font-size: 16px;
+  color: #1a1c1f;
+}
+
+/* Theme card: label block + icon segmented selector (only the active item is filled). */
+.iface-theme-main {
+  align-items: center;
+}
+
+.iface-label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.iface-label-title {
+  font-size: 17px;
+  font-weight: 500;
+  color: #1a1c1f;
+}
+
+.iface-label-sub {
+  font-size: 14px;
+  color: #90979b;
+}
+
+.iface-seg {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 270px;
+  margin-left: auto;
+}
+
+/* Sliding selection pill — glides between the three positions on change. */
+.iface-seg-indicator {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(100% / 3);
+  border-radius: 9px;
+  background: #efefef;
+  pointer-events: none;
+  transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.iface-seg-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 15px;
+  color: #90979b;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.iface-seg-btn .ui-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.iface-seg-btn.active {
+  color: #1a1c1f;
+}
+
+/* The two theme cards swap places (active resolved mode on top). Both cards are the
+   same height, so the swap is a translate by one card + the 14px gap. */
+.iface-theme-panels {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.iface-theme-panels.ready > .iface-group {
+  transition: transform 0.42s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.iface-theme-panels.dark > .iface-light-card {
+  transform: translateY(var(--swap-shift, 0px));
+}
+
+.iface-theme-panels.dark > .iface-dark-card {
+  transform: translateY(calc(-1 * var(--swap-shift, 0px)));
+}
+
+/* Color swatch pill: a checkerboard shows through where the color is translucent; the
+   color fills the pill on top, with a swatch ring + hex above that. Opens the custom
+   picker on click. */
+.iface-color-wrap {
+  position: relative;
+  margin-left: auto;
+}
+
+.iface-color-pill {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 999px;
+  font-family: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  background-color: #fff;
+  background-image:
+    linear-gradient(45deg, #d8dcdc 25%, transparent 25%),
+    linear-gradient(-45deg, #d8dcdc 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #d8dcdc 75%),
+    linear-gradient(-45deg, transparent 75%, #d8dcdc 75%);
+  background-size: 10px 10px;
+  background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+}
+
+.iface-color-fill {
+  position: absolute;
+  inset: 0;
+}
+
+.iface-swatch {
+  position: relative;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+.iface-color-hex {
+  position: relative;
+  z-index: 1;
+}
+
+/* Custom color picker popover (fixed so the modal scroll can't clip it). */
+.cp-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+}
+
+.cp {
+  position: fixed;
+  z-index: 1101;
+  width: 232px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #e2e6e6;
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(20, 24, 26, 0.24);
+}
+
+.cp-sv {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  border-radius: 8px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.cp-sv-thumb {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+.cp-hue,
+.cp-alpha {
+  position: relative;
+  height: 12px;
+  margin-top: 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.cp-hue {
+  background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+
+.cp-alpha {
+  overflow: hidden;
+  background-color: #fff;
+  background-image:
+    linear-gradient(45deg, #d8dcdc 25%, transparent 25%),
+    linear-gradient(-45deg, #d8dcdc 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #d8dcdc 75%),
+    linear-gradient(-45deg, transparent 75%, #d8dcdc 75%);
+  background-size: 10px 10px;
+  background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+}
+
+.cp-alpha-fill {
+  position: absolute;
+  inset: 0;
+}
+
+.cp-track-thumb {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+.cp-fields {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.cp-hex {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #ededed;
+  border-radius: 8px;
+  background: #fff;
+  font-family: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+  font-size: 13px;
+  color: #2c3033;
+}
+
+.cp-pct {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  width: 66px;
+  padding: 0 8px;
+  border: 1px solid #ededed;
+  border-radius: 8px;
+  color: #8b9296;
+  font-size: 13px;
+}
+
+.cp-pct input {
+  width: 100%;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  color: #2c3033;
+  text-align: right;
+}
+
+.cp-hex:focus,
+.cp-pct input:focus {
+  outline: none;
+}
+
+/* UI/code font fields: subtle rounded pill, muted, truncated. */
+.iface-font-input {
+  width: 200px;
+  margin-left: auto;
+  padding: 8px 14px;
+  border: 1px solid #ededed;
+  border-radius: 999px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  color: #90979b;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iface-font-input:focus {
+  outline: none;
+  border-color: #cdd2d2;
+  color: #2c3033;
+}
+
+/* Large floating Save pill, pinned to the bottom of the settings scrollport. The
+   auto top margin keeps short Account content from placing the button directly under
+   its card, while sticky preserves the Interface tab's bottom-pinned behavior. */
+.iface-save-wrap {
+  position: sticky;
+  bottom: 0px;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: auto;
+  pointer-events: none;
+}
+
+.iface-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 168px;
+  height: 60px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 999px;
+  background: #111315;
+  color: #fff;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 500;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  transition: background 0.2s ease;
+}
+
+.iface-save:hover:not(:disabled) {
+  background: #000;
+}
+
+.iface-save:disabled {
+  background: #cfd4d4;
+  color: #fff;
+  cursor: default;
+  box-shadow: none;
+}
+
+.iface-save.saved,
+.iface-save.saved:disabled {
+  background: #5f8c66;
+  color: #fff;
+  cursor: default;
+  box-shadow: 0 10px 28px rgba(95, 140, 102, 0.3);
+}
+
+.iface-save .ui-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.account-status {
+  margin: 12px 22px 0;
+  font-size: 13px;
+  color: #90979b;
+}
+
+
+/* ── Admin mode: panel, cursor, inspect overlay ───────────────────────────── */
+html[data-admin-mode='on'] {
+  cursor: crosshair;
+}
+
+html[data-admin-mode='on'] .admin-panel,
+html[data-admin-mode='on'] .admin-panel * {
+  cursor: auto;
+}
+
+html[data-admin-mode='on'] .admin-editor {
+  cursor: text;
+}
+
+html[data-admin-mode='on'] .admin-head {
+  cursor: move;
+}
+
+.admin-inspect {
+  position: fixed;
+  z-index: 1200;
+  pointer-events: none;
+  border: 2px solid rgba(91, 141, 239, 0.9);
+  background: rgba(91, 141, 239, 0.14);
+  border-radius: 3px;
+}
+
+.admin-panel {
+  position: fixed;
+  z-index: 1150;
+  display: flex;
+  flex-direction: column;
+  width: 560px;
+  max-width: calc(100vw - 32px);
+  height: 560px;
+  max-height: calc(100vh - 32px);
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e2e6e6;
+  border-radius: 22px;
+  box-shadow: 0 30px 80px rgba(21, 24, 25, 0.3);
+}
+
+.admin-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 24px 16px;
+  border-bottom: 1px solid #eef0f0;
+  cursor: move;
+  user-select: none;
+  touch-action: none;
+}
+
+.admin-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+  color: #1a1c1f;
+}
+
+.admin-close .ui-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.admin-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 6px 0;
+  font-family: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+
+.admin-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 22px;
+  white-space: nowrap;
+}
+
+.admin-row.flash {
+  background: rgba(91, 141, 239, 0.14);
+}
+
+.admin-sel {
+  color: #b3541f;
+}
+
+.admin-prop {
+  color: #8a6d3b;
+}
+
+.admin-val {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  color: #3a7d3a;
+}
+
+.admin-val:focus {
+  outline: none;
+}
+
+.admin-chip-wrap {
+  position: relative;
+}
+
+.admin-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 9px 2px 6px;
+  border: 1px solid #e6e9e9;
+  border-radius: 999px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  color: #3a7d3a;
+  cursor: pointer;
+}
+
+.admin-chip-sw {
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+}
+
+.admin-foot {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  padding: 14px 0 20px;
+  border-top: 1px solid #f0f1f1;
+}
+
+/* ── Configure Skills card -------------------------------------------------- */
+.configure-card-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 52px;
+  width: 100%;
+  min-height: 0;
+}
+
+.skills-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 238px;
+  height: 238px;
+  border-radius: 50%;
+  background: var(--soul-card-bg);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.1), 0 5px 26px 2px rgba(var(--accent-rgb), 0.18);
+  transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1), height 0.45s cubic-bezier(0.4, 0, 0.2, 1), border-radius 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.32s ease, transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.32s ease;
+}
+
+.skills-card.expanded {
+  width: min(640px, calc(100vw - 56px));
+  height: min(760px, calc(100vh - 96px));
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(123, 167, 139, 0.18);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.82) inset, 0 10px 28px rgba(29, 53, 42, 0.11), 0 0 32px rgba(174, 222, 189, 0.34);
+}
+
+.soul-card.configure-card-inactive,
+.skills-card.configure-card-inactive {
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  opacity: 0.3;
+  transform: scale(0.96);
+  box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.06), 0 5px 18px rgba(var(--accent-rgb), 0.1);
+}
+
+.configure-card-inactive .soul-title {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.skills-orb {
+  flex: 1;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+
+.skills-panel {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0px 28px 28px 32px;
+}
+
+.skills-section + .skills-section {
+  margin-top: 30px;
+}
+
+.skills-section h3,
+.skills-section-label {
+  margin: 0 0 0px;
+  color: #92aa92;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.skills-section h3 {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 6px 0 6px;
+  background: var(--soul-card-bg);
+}
+
+.skill-section-return-button {
+  display: block;
+  width: fit-content;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.16s ease, transform 0.16s ease;
+}
+
+.skill-section-return-button:hover {
+  color: #6f8f70;
+  transform: translateX(-1px);
+}
+
+.skills-section.returning h3 {
+  animation: skill-section-label-lock 0.2s ease-out both;
+}
+
+.skills-section.returning .skill-list {
+  overflow: hidden;
+}
+
+.skills-section.returning .skill-row {
+  animation: skill-row-unfurl 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: top center;
+}
+
+.skills-section.returning .skill-row:nth-child(1) { animation-delay: 0.02s; }
+.skills-section.returning .skill-row:nth-child(2) { animation-delay: 0.04s; }
+.skills-section.returning .skill-row:nth-child(3) { animation-delay: 0.06s; }
+.skills-section.returning .skill-row:nth-child(4) { animation-delay: 0.08s; }
+.skills-section.returning .skill-row:nth-child(5) { animation-delay: 0.1s; }
+.skills-section.returning .skill-row:nth-child(6) { animation-delay: 0.12s; }
+.skills-section.returning .skill-row:nth-child(7) { animation-delay: 0.14s; }
+.skills-section.returning .skill-row:nth-child(8) { animation-delay: 0.16s; }
+.skills-section.returning .skill-row:nth-child(9) { animation-delay: 0.18s; }
+.skills-section.returning .skill-row:nth-child(10) { animation-delay: 0.2s; }
+.skills-section.returning .skill-row:nth-child(n + 11) { animation-delay: 0.22s; }
+
+@keyframes skill-section-label-lock {
+  from {
+    opacity: 0.75;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes skill-row-unfurl {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: scaleY(0.88);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: scaleY(1);
+  }
+}
+
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-radius: 18px;
+  transition: background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.skill-list.drag-over {
+  background: rgba(111, 143, 112, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(111, 143, 112, 0.26);
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 42px;
+  padding: 2px 0;
+  color: #2e3932;
+}
+
+.skill-row-name {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.skill-row-name {
+  min-width: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.skill-row-name strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 20px;
+  font-weight: 500;
+  transition: color 0.16s ease;
+}
+
+.skill-add-row {
+  min-height: 42px;
+}
+
+.skill-add-button {
+  color: #B5CABB;
+}
+
+.skill-add-button strong {
+  font-size: 18px;
+}
+
+.skill-add-button:hover strong,
+.skill-add-button:focus-visible strong {
+  color: #6E9378;
+}
+
+.skill-add-button:disabled {
+  cursor: default;
+  opacity: 0.58;
+}
+
+.skill-add-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 0 14px;
+  max-width: 360px;
+}
+
+.skill-add-menu-button {
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.44);
+  color: #466348;
+  font: inherit;
+  font-size: 14px;
+  padding: 9px 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.skill-add-menu-button:hover,
+.skill-add-menu-button:focus-visible {
+  background: rgba(111, 143, 112, 0.13);
+  color: #2f5635;
+}
+
+.skill-add-menu-button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.skill-create-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 0 18px;
+  max-width: 460px;
+}
+
+.skill-create-label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #6f8f70;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+}
+
+.skill-create-input {
+  width: 100%;
+  border: 1px solid rgba(111, 143, 112, 0.28);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.54);
+  color: #2e3932;
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 10px;
+  outline: none;
+}
+
+.skill-create-input:focus {
+  border-color: rgba(111, 143, 112, 0.58);
+  box-shadow: 0 0 0 2px rgba(111, 143, 112, 0.1);
+}
+
+.skill-create-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.skill-create-submit,
+.skill-create-cancel {
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.skill-create-submit {
+  background: #6f8f70;
+  color: #fff;
+}
+
+.skill-create-submit:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.skill-create-cancel {
+  background: transparent;
+  color: #6f8f70;
+}
+
+
+.skill-row.disabled .skill-row-name strong {
+  color: #cbd5e1;
+}
+
+.skills-empty,
+.skills-error,
+.skill-detail-footer {
+  color: var(--workspace-picker-muted);
+  font-size: 13px;
+}
+
+.skill-detail-view {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  animation: skill-detail-expand-in 0.18s ease-out both;
+}
+
+.skill-detail-sticky-head {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  flex: 0 0 auto;
+  padding: 6px 0 8px;
+  background: var(--soul-card-bg);
+  animation: skill-detail-head-stick 0.2s ease-out both;
+}
+
+.skill-detail-sticky-head .skills-section-label {
+  margin-bottom: 4px;
+}
+
+.skill-detail-title-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 0 0 4px;
+  border-bottom: 1px solid rgba(140, 154, 142, 0.32);
+}
+
+.skill-detail-title {
+  border: 0;
+  background: transparent;
+  color: #2e3932;
+  font: inherit;
+  cursor: pointer;
+}
+
+.skill-detail-title,
+.skill-title-editor {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 20px;
+  font-weight: 500;
+  text-align: left;
+  transition: color 0.16s ease;
+}
+
+.skill-detail-title {
+  cursor: text;
+}
+
+.skill-title-editor {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #2e3932;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.skill-title-editor:focus {
+  outline: 1px solid rgba(var(--accent-rgb), 0.18);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.skill-detail-title-row.disabled .skill-detail-title,
+.skill-detail-title-row.disabled .skill-title-editor {
+  color: #cbd5e1;
+}
+
+@keyframes skill-detail-expand-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes skill-detail-head-stick {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.skill-detail-summary-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 0;
+  padding: 8px 0 16px;
+  color: #59625b;
+  font-size: 16px;
+}
+
+.skill-summary-text,
+.skill-summary-editor {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #9fa89f;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.45;
+  padding: 0;
+}
+
+.skill-summary-text {
+  cursor: text;
+  white-space: pre-wrap;
+}
+
+.skill-summary-text:focus-visible {
+  outline: 1px solid rgba(var(--accent-rgb), 0.18);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.skill-summary-editor {
+  min-height: 46px;
+  resize: none;
+}
+
+.skill-summary-editor::placeholder {
+  color: #a1a6a0;
+}
+
+.skill-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.skill-switch:focus-visible {
+  outline: 2px solid rgba(var(--accent-rgb), 0.28);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+.skill-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  padding: 22px 0 32px;
+}
+
+.skill-meta-grid div {
+  min-width: 0;
+}
+
+.skill-meta-grid span,
+.skill-meta-grid strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skill-meta-grid span {
+  color: #9fa89f;
+  font-size: 13px;
+}
+
+.skill-meta-grid strong {
+  margin-top: 4px;
+  color: #374039;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.skill-description-label {
+  display: block;
+  margin: 0 0 10px;
+  color: #9fa89f;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.skill-render,
+.skill-editor {
+  width: 100%;
+  flex: 1 1 0;
+  min-height: 0;
+  outline: none;
+  padding: 0 6px 0 0;
+  background: transparent;
+  color: #000000;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-y: auto;
+}
+
+.skill-render {
+  cursor: text;
+}
+
+.skill-editor {
+  display: block;
+  resize: none;
+  border: 0;
+}
+
+.skill-detail-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 0 0;
+}
+
+.skill-detail-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.save-skill,
+.restore-skill,
+.remove-skill {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: #e7ece7;
+  color: #566258;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.save-skill:not(:disabled) {
+  background: #88a790;
+  color: #fff;
+}
+
+.save-skill:disabled {
+  color: #9ca69d;
+  cursor: default;
+}
+
+.restore-skill {
+  background: transparent;
+  border: 1px solid rgba(140, 154, 142, 0.35);
+}
+
+.remove-skill {
+  background: #c43c32;
+  color: #fff;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.remove-skill:hover:not(:disabled),
+.remove-skill:focus-visible:not(:disabled) {
+  background: #a72d25;
+}
+
+.remove-skill.confirming {
+  background: #7f1d1d;
+  color: #fff;
+}
+
+.remove-skill:disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.skills-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 29px 39px 0;
+  color: #b42318;
+}
+
+.skills-error .restore-skill {
+  flex: 0 0 auto;
+  color: #b42318;
+}
+
+.skills-card.expanded .skills-card-header,
+.skills-card.expanded .skills-error,
+.skills-card.expanded .skills-panel {
+  animation: soul-fade-in 0.3s ease 0.15s both;
+}
+
+@media (max-width: 980px) {
+  .configure-card-grid {
+    flex-direction: column;
+  }
+
+  .soul-card.expanded,
+  .skills-card.expanded {
+    width: min(640px, 100%);
+  }
+}
+
+@media (max-width: 620px) {
+  .configure-view {
+    padding: 24px;
+  }
+
+  .soul-card,
+  .skills-card {
+    width: min(210px, 100%);
+    height: min(210px, 100vw - 48px);
+  }
+
+  .soul-card.expanded,
+  .skills-card.expanded {
+    width: min(640px, calc(100vw - 32px));
+    height: min(760px, calc(100vh - 64px));
+  }
+
+  .skills-panel {
+    padding: 29px 26px 24px;
+  }
+
+  .skill-row {
+    grid-template-columns: 96px minmax(0, 1fr) 19px;
+  }
+
+  .skill-meta-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .skill-detail-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .soul-card.configure-card-inactive,
+  .skills-card.configure-card-inactive {
+    width: 98px;
+    height: 98px;
+  }
+}
