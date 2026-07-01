@@ -1,5 +1,7 @@
 # Adame
 
+**most recent version downloadable in https://adame.ai**
+
 **Adame is an agentic desktop app for macOS.** It pairs a native Electron + React
 interface with a local Python agent backend, so you can run multi-step AI agents —
 with tools, skills, an embedded terminal, and your own API keys — directly on your
